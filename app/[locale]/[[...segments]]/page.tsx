@@ -272,6 +272,14 @@ async function Company({ locale, countryCode, slug }: { locale: Locale; countryC
   const pageTitle = companyPageTitle(locale, company.name, countryName);
   const pageSummary = localizedCompanySummary(locale, company.name, countryName, company.summary);
   const labels = companySectionLabels[locale];
+  const isEnglishLgIndia = locale === "en" && countryCode === "in" && slug === "lg-india";
+  const lgQuickLinks = isEnglishLgIndia ? [
+    { source: "LG India warranty terms", label: "Check LG India warranty terms", hint: "Have your model, serial number and purchase invoice ready." },
+    { source: "LG repair request and status", label: "Book a repair or check service status", hint: "Keep your service-request reference handy when checking an existing repair." }
+  ].flatMap(({ source, label, hint }) => {
+    const officialSource = company.sourceLinks.find((item) => item.label === source);
+    return officialSource ? [{ url: officialSource.url, label, hint }] : [];
+  }) : [];
   const relatedGuideSlugs = [
     ...(company.refundCancellation ? ["refund-not-received"] : []),
     ...(company.deliveryTracking ? ["package-delivered-not-received", "tracking-number-not-working"] : []),
@@ -322,6 +330,17 @@ async function Company({ locale, countryCode, slug }: { locale: Locale; countryC
       <div className="content-layout">
         <article className="content-card">
           <div className="company-mark"><CompanyLogo name={company.name} logoText={company.logoText} officialWebsite={company.officialWebsite} /><div><h2>{company.name}</h2><p>{countryName} · {cat?.name || company.category}</p></div></div>
+          {lgQuickLinks.length > 0 && (
+            <section aria-labelledby="lg-quick-support">
+              <h2 id="lg-quick-support">LG India warranty and repair quick links</h2>
+              {lgQuickLinks.map(({ url, label, hint }) => (
+                <TrackedLink className="official-link" href={url} eventName="official_support_click" params={{ country: countryCode, company: slug, locale, link_label: label }} key={url}>
+                  <span>{label}<small>{new URL(url).hostname} · {hint}</small></span>
+                  <ExternalLink aria-hidden="true" />
+                </TrackedLink>
+              ))}
+            </section>
+          )}
           <h2>{d.company.officialInfo}</h2>
           <Info label={d.company.officialWebsite} value={new URL(company.officialWebsite).hostname} />
           <Info label="Official help center" value={new URL(company.helpCenter || company.supportWebsite).hostname} />
