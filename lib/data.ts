@@ -182,8 +182,8 @@ export const guides: Guide[] = [
     faqs: [["How long should a complaint be?", "Keep it focused: the facts, evidence, previous case number and requested resolution are more useful than a long narrative."], ["Can ResolveNexa file the complaint for me?", "No. The tools help you prepare text, but you submit it to the company’s official channel."]]
   },
   {
-    slug: "how-to-write-professional-complaint-email", title: "Complaint Email Template: How to Write One", category: "email", readTime: "7 min", updatedAt: "2026-11-11",
-    description: "Use a professional complaint email template with a clear subject line, evidence, requested resolution and practical follow-up steps.",
+    slug: "how-to-write-professional-complaint-email", title: "Customer Complaint Email Template & Example", category: "email", readTime: "7 min", updatedAt: "2026-12-08",
+    description: "Copy a customer complaint email template, see a filled-in refund example and learn what to include in your subject line, evidence and follow-up.",
     keywords: ["how to write a complaint email", "professional complaint email", "customer service email"],
     sections: [
       { heading: "Use a searchable subject line", body: "Include the issue and reference, for example: Refund pending — order 1234. This helps the message reach the correct case." },

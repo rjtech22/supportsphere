@@ -433,6 +433,15 @@ function Guide({ locale, slug }: { locale: Locale; slug: string }) {
   const d = getDictionary(locale); const guide = d.guides.items[slug]; const original = guides.find((item) => item.slug === slug); if (!guide || !original) notFound();
   const enhancements = locale === "en" ? guideEnhancements[slug] || [] : [];
   const showEscalationSummary = locale === "en" && slug === "how-to-escalate-customer-complaint" && Boolean(original.templates?.length);
+  const showTemplateFirst = locale === "en" && slug === "how-to-write-professional-complaint-email" && Boolean(original.templates?.length);
+  const firstTemplateId = showTemplateFirst ? "complaint-email-template" : showEscalationSummary ? "complaint-escalation-template" : undefined;
+  const templates = locale === "en" && original.templates?.map((template, index) => (
+    <section key={template.heading} id={index === 0 ? firstTemplateId : undefined} style={showTemplateFirst && index === 0 ? { scrollMarginTop: "6rem" } : undefined}>
+      <h2>{template.heading}</h2>
+      {showTemplateFirst && index === 0 && <p>Copy the text below, replace the bracketed details and remove any lines that do not apply. Send it through the company’s official support channel.</p>}
+      <div className="warning-box guide-example"><FileText aria-hidden="true" /><span>{template.body}</span></div>
+    </section>
+  ));
   const relatedGuides = guides.filter((item) => item.slug !== slug && (item.category === original.category || item.keywords.some((keyword) => original.keywords.includes(keyword)))).slice(0, 3);
   const companyCategories = original.category === "delivery" ? ["courier-delivery", "e-commerce"] : original.category === "refund" || original.category === "cancellation" ? ["e-commerce", "travel"] : original.category === "billing" ? ["banking", "telecom"] : original.category === "warranty" ? ["electronics", "home-appliances"] : [];
   const relatedCompanies = globalCompanies.filter((company) => !companyCategories.length || companyCategories.includes(company.category)).slice(0, 4);
@@ -471,8 +480,11 @@ function Guide({ locale, slug }: { locale: Locale; slug: string }) {
   const articleLd = { "@context": "https://schema.org", "@type": "Article", headline: guide.title, description: guide.description, dateModified: original.updatedAt, inLanguage: d.htmlLang, mainEntityOfPage: `${siteConfig.url}${localePath(locale, `/guides/${slug}`)}` };
   const faqLd = { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faq.map(([question, answer]) => ({ "@type": "Question", name: question, acceptedAnswer: { "@type": "Answer", text: answer } })) };
   const categoryDirectoryLinks = [...new Map(relatedCompanies.filter((company) => companyCategories.includes(company.category)).map((company) => [`${company.country}:${company.category}`, { label: `${d.countries[company.country]} · ${(d.categories[company.category] || globalCategories.find((item) => item.slug === company.category))?.name || company.category}`, href: localePath(locale, `/${company.country}/categories/${company.category}`) }])).values()].slice(0, 4);
-  return <><Hero locale={locale} currentPath={`/guides/${slug}`} crumbs={[{ label: d.guides.title, href: localePath(locale, "/guides") }, { label: guide.title }]} eyebrow={`${d.guides.updated} ${original.updatedAt} · ${original.readTime}`} title={guide.title} text={guide.description} />
+  return <><Hero locale={locale} currentPath={`/guides/${slug}`} crumbs={[{ label: d.guides.title, href: localePath(locale, "/guides") }, { label: guide.title }]} eyebrow={`${d.guides.updated} ${original.updatedAt} · ${original.readTime}`} title={guide.title} text={guide.description}>
+    {showTemplateFirst && <a className="button" href="#complaint-email-template">Jump to the email template</a>}
+  </Hero>
     <section className="section"><article className="shell prose-page">
+      {showTemplateFirst && templates}
       {showEscalationSummary && <section>
         <h2>What to do if customer support hasn’t resolved your complaint</h2>
         <ol>
@@ -482,7 +494,7 @@ function Guide({ locale, slug }: { locale: Locale; slug: string }) {
         </ol>
         <p><a href="#complaint-escalation-template">Jump to the complaint escalation email template</a></p>
       </section>}
-      {locale === "en" ? <>{original.sections.map((section) => <section key={section.heading}><h2>{section.heading}</h2><p>{section.body}</p>{section.bullets && <ul>{section.bullets.map((bullet) => <li key={bullet}>{bullet}</li>)}</ul>}</section>)}{enhancements.map((section) => <section key={section.heading}><h2>{section.heading}</h2><p>{section.body}</p>{section.bullets && <ul>{section.bullets.map((bullet) => <li key={bullet}>{bullet}</li>)}</ul>}</section>)}{original.example && <div className="warning-box guide-example"><FileText /><span><b>{original.category === "warranty" ? "Warranty replacement request email template" : relatedLabels.example}:</b>{"\n"}{original.example}</span></div>}{original.templates?.map((template, index) => <section key={template.heading} id={showEscalationSummary && index === 0 ? "complaint-escalation-template" : undefined}><h2>{template.heading}</h2><div className="warning-box guide-example"><FileText /><span>{template.body}</span></div></section>)}</> : <><h2>{d.company.complaintTitle}</h2><ol>{d.company.complaintSteps.map((step) => <li key={step}>{step}</li>)}</ol><h2>{d.company.escalationTitle}</h2><p>{d.company.escalationText}</p></>}
+      {locale === "en" ? <>{original.sections.map((section) => <section key={section.heading}><h2>{section.heading}</h2><p>{section.body}</p>{section.bullets && <ul>{section.bullets.map((bullet) => <li key={bullet}>{bullet}</li>)}</ul>}</section>)}{enhancements.map((section) => <section key={section.heading}><h2>{section.heading}</h2><p>{section.body}</p>{section.bullets && <ul>{section.bullets.map((bullet) => <li key={bullet}>{bullet}</li>)}</ul>}</section>)}{original.example && <div className="warning-box guide-example"><FileText /><span><b>{original.category === "warranty" ? "Warranty replacement request email template" : relatedLabels.example}:</b>{"\n"}{original.example}</span></div>}{!showTemplateFirst && templates}</> : <><h2>{d.company.complaintTitle}</h2><ol>{d.company.complaintSteps.map((step) => <li key={step}>{step}</li>)}</ol><h2>{d.company.escalationTitle}</h2><p>{d.company.escalationText}</p></>}
       {locale === "en" && original.officialSources?.length ? <section><h2>Official reference examples</h2><p>These sources are country-specific examples. Check the rules and official process that apply to your own purchase and location.</p>{original.officialSources.map((source) => <p key={source.url}><a href={source.url} target="_blank" rel="noopener noreferrer">{source.label} <ExternalLink size={14} /></a><br /><small>{source.note}</small></p>)}</section> : null}
       {contextualLinks.length > 0 && <section><h2>Useful next steps</h2><ul>{contextualLinks.map((item) => <li key={item.href}><Link href={localePath(locale, item.href)}>{item.label}</Link></li>)}</ul></section>}
       <div className="warning-box"><ShieldCheck /><span>{d.company.securityText}</span></div>
