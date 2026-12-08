@@ -73,9 +73,43 @@ const indiaAppliances: Record<Exclude<Locale, "en">, LocalizedHelp> = {
   }
 };
 
+const indiaBanking: Record<Exclude<Locale, "en">, LocalizedHelp> = {
+  ta: {
+    heading: "பரிவர்த்தனை தோல்வியடைந்தும் கணக்கிலிருந்து பணம் கழிக்கப்பட்டதா?",
+    steps: [
+      "மீண்டும் பணம் செலுத்தும் முன், வங்கியின் செயலி அல்லது கணக்கு அறிக்கையில் பரிவர்த்தனையின் நிலையைப் பாருங்கள். தேதி, தொகை மற்றும் பரிவர்த்தனை எண்ணைக் குறித்துக்கொள்ளுங்கள்.",
+      "வங்கியின் அதிகாரப்பூர்வ செயலி, இணையதளம் அல்லது கிளை வழியாகப் புகார் அளியுங்கள். SBI வாடிக்கையாளர்கள் அதிகாரப்பூர்வ CRCF படிவத்தையும் பயன்படுத்தலாம். OTP, PIN, CVV அல்லது கடவுச்சொல்லைப் பகிர வேண்டாம்.",
+      "புகார் எண்ணைச் சேமியுங்கள். தீர்வு கிடைக்காவிட்டால், அதே எண்ணுடன் வங்கி அறிவித்துள்ள அடுத்த மேல்முறையீட்டு வழியைப் பயன்படுத்துங்கள்."
+    ],
+    directoryLink: { label: "SBI புகார் படிவம் மற்றும் புகாரின் நிலையை அறியும் வழிகள்", path: "/in/companies/sbi" },
+    faq: ["புகார் அளித்த பிறகு அதன் நிலையை எப்படித் தெரிந்துகொள்வது?", "ஏற்கெனவே பெற்ற புகார் எண்ணைப் பயன்படுத்தி வங்கியின் அதிகாரப்பூர்வ வழியில் நிலையைப் பாருங்கள். பரிவர்த்தனை எண்ணையும் கைவசம் வைத்திருங்கள்."]
+  },
+  hi: {
+    heading: "लेनदेन विफल हुआ, लेकिन खाते से पैसे कट गए?",
+    steps: [
+      "दोबारा भुगतान करने से पहले बैंक के ऐप या स्टेटमेंट में लेनदेन की स्थिति देखें। तारीख, राशि और लेनदेन की संदर्भ संख्या लिख लें।",
+      "बैंक के आधिकारिक ऐप, वेबसाइट या शाखा से शिकायत दर्ज करें। SBI ग्राहक आधिकारिक CRCF फ़ॉर्म भी इस्तेमाल कर सकते हैं। OTP, PIN, CVV या पासवर्ड साझा न करें।",
+      "शिकायत नंबर संभालकर रखें। मामला हल न होने पर उसी नंबर के साथ बैंक की प्रकाशित शिकायत प्रक्रिया के अगले स्तर पर संपर्क करें।"
+    ],
+    directoryLink: { label: "SBI का शिकायत फ़ॉर्म और स्टेटस देखने के विकल्प", path: "/in/companies/sbi" },
+    faq: ["शिकायत की स्थिति कैसे देखें?", "बैंक के आधिकारिक माध्यम पर अपना मौजूदा शिकायत नंबर इस्तेमाल करें। लेनदेन की संदर्भ संख्या भी पास रखें।"]
+  },
+  fr: {
+    heading: "Transaction échouée, mais compte débité ?",
+    steps: [
+      "Avant de refaire le paiement, vérifiez le statut dans l’application ou sur le relevé de votre banque. Notez la date, le montant et la référence de la transaction.",
+      "Déposez une réclamation via l’application, le site officiel ou une agence de votre banque. Les clients de SBI peuvent aussi utiliser le formulaire officiel CRCF. Gardez votre code à usage unique (OTP), votre PIN, votre CVV et votre mot de passe confidentiels.",
+      "Conservez le numéro de réclamation. Si le problème persiste, communiquez cette même référence au niveau de recours suivant indiqué par votre banque."
+    ],
+    directoryLink: { label: "SBI : formulaire de réclamation et options de suivi", path: "/in/companies/sbi" },
+    faq: ["Comment suivre une réclamation déjà déposée ?", "Utilisez le numéro de réclamation existant sur un canal officiel de votre banque et gardez aussi la référence de la transaction à portée de main."]
+  }
+};
+
 export function getLocalizedCategoryHelp(locale: Locale, country: string, category: string) {
   if (locale === "en" || country !== "in") return undefined;
   if (category === "travel") return indiaTravel[locale];
   if (category === "home-appliances") return indiaAppliances[locale];
+  if (category === "banking") return indiaBanking[locale];
   return undefined;
 }
