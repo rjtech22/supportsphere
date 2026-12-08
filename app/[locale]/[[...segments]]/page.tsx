@@ -20,6 +20,7 @@ import { guides } from "@/lib/data";
 import { getDictionary, isLocale, localePath, localizedAlternates, locales, t, type Locale } from "@/lib/i18n";
 import { siteConfig } from "@/lib/site";
 import { findKeywordTargets } from "@/lib/keyword-strategy";
+import { getLocalizedCategoryHelp } from "@/lib/localized-category-help";
 import { getPublishedCompanies, getPublishedCompany } from "@/lib/database-content";
 import { categoryGuideSlugs, categorySeo, countryCategoryDetails, countrySeo, countrySupportDetails, guideEnhancements, guideIntentClusters } from "@/lib/seo-content";
 import { staticInfoPages } from "@/components/StaticInfoPage";
@@ -237,11 +238,24 @@ async function Country({ locale, code }: { locale: Locale; code: string }) {
 
 async function Category({ locale, countryCode, slug }: { locale: Locale; countryCode: string; slug: string }) {
   const d = getDictionary(locale); const country = getCountry(countryCode); const cat = d.categories[slug] || globalCategories.find((item) => item.slug === slug); if (!country || !cat) notFound(); const countryName = d.countries[countryCode] || country.name; const items = (await getPublishedCompanies()).filter((item) => item.country === countryCode && item.category === slug); const seo = locale === "en" ? categorySeo[slug] : undefined; const softwareSeo = slug === "software-technology" && locale !== "en" ? localizedSoftwareSeo[locale] : undefined; const detail = locale === "en" ? countryCategoryDetails[`${countryCode}:${slug}`] : undefined;
-  const faq: [string, string][] = seo?.faqs || softwareSeo?.faqs || [[t(d.category.faqTitle, { category: cat.name }), d.company.escalationText], [d.company.complaintTitle, d.company.complaintSteps.join(" ")]];
+  const candidateHelp = getLocalizedCategoryHelp(locale, countryCode, slug);
+  const localizedHelp = candidateHelp && items.some((company) =>
+    candidateHelp.directoryLink.path.split("#")[0] === `/${company.country}/companies/${company.slug}`
+  ) ? candidateHelp : undefined;
+  const faq: [string, string][] = localizedHelp ? [localizedHelp.faq] : seo?.faqs || softwareSeo?.faqs || [[t(d.category.faqTitle, { category: cat.name }), d.company.escalationText], [d.company.complaintTitle, d.company.complaintSteps.join(" ")]];
+  const localizedHelpSection = localizedHelp && <section className="section soft">
+    <article className="shell prose-page">
+      <h2>{localizedHelp.heading}</h2>
+      <ol>{localizedHelp.steps.map((step) => <li key={step}>{step}</li>)}</ol>
+      <p><Link href={localePath("en", localizedHelp.directoryLink.path)} hrefLang="en">
+        {localizedHelp.directoryLink.label} ({locale === "ta" ? "ஆங்கிலம்" : locale === "hi" ? "अंग्रेज़ी" : "anglais"})
+      </Link></p>
+    </article>
+  </section>;
   const indiaBanking = locale === "en" && countryCode === "in" && slug === "banking";
   const title = indiaBanking ? "Bank Complaint Escalation in India" : seo ? `${seo.title} in ${countryName}` : `${softwareSeo?.title || cat.name} — ${countryName}`;
   const intro = indiaBanking ? "Use verified bank channels for failed transactions, billing disputes and complaint escalation. Keep the original complaint reference and never disclose a PIN, CVV, password or OTP." : seo ? `${seo.intro} Browse verified company support options available for ${countryName}.` : softwareSeo?.intro || cat.description;
-  return <><Hero locale={locale} currentPath={`/${countryCode}/categories/${slug}`} crumbs={[{ label: countryName, href: localePath(locale, `/${countryCode}`) }, { label: cat.name }]} eyebrow={countryName} title={title} text={intro} /><section className="section"><div className="shell"><SectionHead eyebrow={d.category.directory} title={t(d.category.listings, { category: cat.name })} /><div className="company-grid">{items.map((company) => <GlobalCompanyCard locale={locale} company={company} key={company.slug} />)}</div>{!items.length && <div className="content-card"><h2>{d.category.emptyTitle}</h2><p>{d.category.emptyText}</p></div>}</div></section>{detail && <section className="section soft"><article className="shell prose-page"><h2>{detail.title}</h2>{detail.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}{detail.sections.map((section) => <section key={section.heading}><h2>{section.heading}</h2><p>{section.body}</p></section>)}<h2>Practical issue guides</h2><ul>{detail.guideSlugs.map((guideSlug) => { const guide = d.guides.items[guideSlug]; return guide ? <li key={guideSlug}><Link href={localePath(locale, `/guides/${guideSlug}`)}>{guide.title}</Link></li> : null; })}</ul><h2>Official escalation sources</h2>{detail.officialSources.map((source) => <p key={source.url}><a href={source.url} target="_blank" rel="noopener noreferrer">{source.label} <ExternalLink size={14} /></a><br /><small>{source.note}</small></p>)}</article></section>}<section className="section soft"><div className="shell"><SectionHead eyebrow={d.category.relevant} title={t(d.category.resolve, { category: cat.name })} /><GuideCards locale={locale} slugs={categoryGuideSlugs[slug]} limit={3} /></div></section><section className="section"><div className="shell faq-wrap"><h2>{t(d.category.faqTitle, { category: cat.name })}</h2><Faqs items={faq} /></div></section></>;
+  return <><Hero locale={locale} currentPath={`/${countryCode}/categories/${slug}`} crumbs={[{ label: countryName, href: localePath(locale, `/${countryCode}`) }, { label: cat.name }]} eyebrow={countryName} title={title} text={intro} /><section className="section"><div className="shell"><SectionHead eyebrow={d.category.directory} title={t(d.category.listings, { category: cat.name })} /><div className="company-grid">{items.map((company) => <GlobalCompanyCard locale={locale} company={company} key={company.slug} />)}</div>{!items.length && <div className="content-card"><h2>{d.category.emptyTitle}</h2><p>{d.category.emptyText}</p></div>}</div></section>{localizedHelpSection}{detail && <section className="section soft"><article className="shell prose-page"><h2>{detail.title}</h2>{detail.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}{detail.sections.map((section) => <section key={section.heading}><h2>{section.heading}</h2><p>{section.body}</p></section>)}<h2>Practical issue guides</h2><ul>{detail.guideSlugs.map((guideSlug) => { const guide = d.guides.items[guideSlug]; return guide ? <li key={guideSlug}><Link href={localePath(locale, `/guides/${guideSlug}`)}>{guide.title}</Link></li> : null; })}</ul><h2>Official escalation sources</h2>{detail.officialSources.map((source) => <p key={source.url}><a href={source.url} target="_blank" rel="noopener noreferrer">{source.label} <ExternalLink size={14} /></a><br /><small>{source.note}</small></p>)}</article></section>}<section className="section soft"><div className="shell"><SectionHead eyebrow={d.category.relevant} title={t(d.category.resolve, { category: cat.name })} /><GuideCards locale={locale} slugs={categoryGuideSlugs[slug]} limit={3} /></div></section><section className="section"><div className="shell faq-wrap"><h2>{t(d.category.faqTitle, { category: cat.name })}</h2><Faqs items={faq} /></div></section></>;
 }
 
 function companyPreparationItems(category: string) {
@@ -483,7 +497,23 @@ function Guide({ locale, slug }: { locale: Locale; slug: string }) {
 async function Search({ locale, query, country, category, support }: { locale: Locale; query: string; country: string; category: string; support: string }) {
   const countryCode = normalizeCountryCode(country) || country;
   const d = getDictionary(locale); const stop = new Set(["customer", "care", "number", "support", "help", "official", "how", "to", "about", "the"]); const normalizedQuery = query.trim().toLowerCase(); const terms = normalizedQuery.split(/\s+/).filter((term) => term.length > 2 && !stop.has(term));
-  const results = (await getPublishedCompanies()).map((company) => {
+  const allCompanies = await getPublishedCompanies();
+  const companyQuery = normalizedQuery.match(/[\p{L}\p{N}]+/gu)?.join(" ") || "";
+  const brandMatches = allCompanies.flatMap((company) =>
+    [company.name, ...(company.aliases || [])].flatMap((value) => {
+      const name = value.toLowerCase().match(/[\p{L}\p{N}]+/gu)?.join(" ") || "";
+      return name.length >= 2 && (companyQuery === name || companyQuery.startsWith(name + " "))
+        ? [{ slug: company.slug, length: name.length }]
+        : [];
+    })
+  );
+  const longestBrandMatch = Math.max(0, ...brandMatches.map((match) => match.length));
+  const requestedBrands = new Set(brandMatches.filter((match) => match.length === longestBrandMatch).map((match) => match.slug));
+  const impliedCountry = requestedBrands.size > 0 && !countryCode
+    ? countries.find((entry) => (companyQuery + " ").includes(" " + entry.name.toLowerCase() + " ") && allCompanies.some((item) => item.country === entry.code))?.code
+    : undefined;
+  const effectiveCountry = countryCode || impliedCountry;
+  const results = allCompanies.map((company) => {
     const names = [company.name, ...(company.aliases || [])].map((item) => item.toLowerCase());
     const issueText = `${company.commonIssues.join(" ")} ${(company.supportTypes || []).join(" ")}`.toLowerCase();
     const contactText = `${company.phone || ""} ${company.tollFree || ""} ${company.technicalSupportPhone || ""} ${company.salesSupportPhone || ""} ${company.email || ""} ${company.whatsapp || ""}`.toLowerCase();
@@ -498,11 +528,20 @@ async function Search({ locale, query, country, category, support }: { locale: L
       if (bodyText.includes(term)) score += 2;
     }
     const supportMatch = !support || (support === "phone" ? Boolean(company.phone || company.tollFree || company.technicalSupportPhone) : support === "refund" ? Boolean(company.refundCancellation) : support === "warranty" ? Boolean(company.warranty) : support === "complaint" ? Boolean(company.complaintSteps.length) : true);
-    const filterMatch = (!countryCode || company.country === countryCode) && (!category || company.category === category) && supportMatch;
+    const brandMatch = !requestedBrands.size || requestedBrands.has(company.slug);
+    const filterMatch = brandMatch && (!effectiveCountry || company.country === effectiveCountry) && (!category || company.category === category) && supportMatch;
     return { company, score: filterMatch ? score : 0 };
   }).filter((item) => item.score > 0).sort((a, b) => b.score - a.score || a.company.name.localeCompare(b.company.name)).map((item) => item.company);
   const guideResults = Object.entries(d.guides.items).filter(([, guide]) => !terms.length || terms.some((term) => `${guide.title} ${guide.description}`.toLowerCase().includes(term))).slice(0, 6);
-  const intentTargets = findKeywordTargets(query);
+  const matchedCompanyPaths = new Set(results.map((company) => `/${company.country}/companies/${company.slug}`));
+  const intentTargets = findKeywordTargets(query, 5, (target) => {
+    if (target.targetPage.includes("/companies/")) return matchedCompanyPaths.has(target.targetPage);
+    if (target.targetPage.includes("/categories/")) {
+      return !requestedBrands.size && (!effectiveCountry || target.targetCountry === effectiveCountry) &&
+        (!category || target.targetPage.endsWith(`/${category}`));
+    }
+    return !requestedBrands.size || normalizedQuery.includes(target.keyword.toLowerCase());
+  });
   const analyticsResultCount = new Set([...results.map((item) => `company:${item.country}:${item.slug}`), ...guideResults.map(([slug]) => `guide:${slug}`), ...intentTargets.map((item) => `intent:${item.targetPage}`)]).size;
   return <><SearchAnalytics query={query} resultCount={analyticsResultCount} /><Hero locale={locale} currentPath="/search" crumbs={[{ label: d.nav.search }]} eyebrow="Global directory" title="Search company support worldwide" text="Search verified company pages, complaint guides and support tools. Use filters only when you need to narrow the results." />
     <section className="section"><div className="shell">

@@ -98,11 +98,11 @@ const companyKeywords: KeywordResearchRow[] = globalCompanies.flatMap((company) 
 
 export const keywordResearch: KeywordResearchRow[] = [...companyKeywords, ...issueKeywords, ...priorityIndiaKeywords];
 
-export function findKeywordTargets(query: string, limit = 5) {
+export function findKeywordTargets(query: string, limit = 5, include: (row: KeywordResearchRow) => boolean = () => true) {
   const normalized = query.trim().toLowerCase();
   if (!normalized) return [];
   const terms = normalized.split(/\s+/).filter((term) => term.length > 2);
-  const scored = keywordResearch.map((row) => {
+  const scored = keywordResearch.filter(include).map((row) => {
     const keyword = row.keyword.toLowerCase();
     let score = keyword === normalized ? 100 : keyword.includes(normalized) || normalized.includes(keyword) ? 60 : 0;
     for (const term of terms) if (keyword.includes(term)) score += 8;
