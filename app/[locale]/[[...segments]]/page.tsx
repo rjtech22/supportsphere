@@ -63,7 +63,7 @@ function meta(locale: Locale, path: string, title: string, description: string, 
 
 function companyPageTitle(locale: Locale, company: string, country: string) {
   if (locale === "en" && company === "Amazon" && country === "United States") return "Amazon Customer Service & Support in the US";
-  if (locale === "en" && company === "LG India") return "LG Warranty India: Repair & Customer Care";
+  if (locale === "en" && company === "LG India") return "Check LG Warranty in India & Track Repairs";
   if (locale === "en" && company === "FedEx") return "FedEx Customer Service, Tracking & Claims (US)";
   if (locale === "en" && company === "Royal Mail") return "Royal Mail Tracking & Missing Parcel Help";
   if (locale === "en" && company === "UPS") return "UPS Customer Service, Tracking & Claims (US)";
@@ -88,7 +88,7 @@ function companyPageTitle(locale: Locale, company: string, country: string) {
 
 const clickFocusedCompanyDescriptions: Record<string, string> = {
   "us:amazon": "Find official Amazon US customer service links and practical help for orders, missing packages, returns, refunds and unresolved support cases.",
-  "in:lg-india": "Find official LG warranty support in India, repair booking, service-request status and verified customer-care routes for appliances and electronics.",
+  "in:lg-india": "Check LG India warranty terms with your model, serial number and invoice. Use official LG links to book a repair or check your service request status.",
   "us:fedex": "Find official FedEx US customer service, tracking help and claims guidance for delayed, missing, damaged or delivered-but-not-received packages.",
   "gb:royal-mail": "Find official Royal Mail customer service, tracking and missing-parcel guidance, including the correct route for retail orders and claims.",
   "us:ups": "Find official UPS US customer service, tracking and claim links for missing, delayed or damaged packages, plus claim follow-up guidance.",
@@ -288,8 +288,8 @@ async function Company({ locale, countryCode, slug }: { locale: Locale; countryC
   const labels = companySectionLabels[locale];
   const isEnglishLgIndia = locale === "en" && countryCode === "in" && slug === "lg-india";
   const lgQuickLinks = isEnglishLgIndia ? [
-    { source: "LG India warranty terms", label: "Check LG India warranty terms", hint: "Have your model, serial number and purchase invoice ready." },
-    { source: "LG repair request and status", label: "Book a repair or check service status", hint: "Keep your service-request reference handy when checking an existing repair." }
+    { source: "LG India warranty terms", label: "Check warranty terms on LG India", hint: "Have your model, serial number and purchase invoice ready." },
+    { source: "LG repair request and status", label: "Book a repair or track a service request on LG India", hint: "Use your existing service-request reference for a status check." }
   ].flatMap(({ source, label, hint }) => {
     const officialSource = company.sourceLinks.find((item) => item.label === source);
     return officialSource ? [{ url: officialSource.url, label, hint }] : [];
@@ -338,23 +338,24 @@ async function Company({ locale, countryCode, slug }: { locale: Locale; countryC
       crumbs={[{ label: countryName, href: localePath(locale, `/${countryCode}`) }, { label: cat?.name || company.category, href: localePath(locale, `/${countryCode}/categories/${company.category}`) }, { label: company.name }]}
       eyebrow={`${company.verificationStatus} · ${d.company.lastVerified} ${company.verifiedAt}`}
       title={pageTitle}
-      text={pageSummary}
-    />
+      text={isEnglishLgIndia ? "To check warranty coverage, start with your product model, serial number and purchase invoice. Already booked a repair? Have your LG service-request reference ready." : pageSummary}
+    >
+      {lgQuickLinks.length > 0 && (
+        <section aria-labelledby="lg-quick-support">
+          <h2 id="lg-quick-support">Official LG India warranty and repair links</h2>
+          {lgQuickLinks.map(({ url, label, hint }) => (
+            <TrackedLink className="official-link" href={url} eventName="official_support_click" params={{ country: countryCode, company: slug, locale, link_label: label }} key={url}>
+              <span>{label}<small>{new URL(url).hostname} · {hint}</small></span>
+              <ExternalLink aria-hidden="true" />
+            </TrackedLink>
+          ))}
+        </section>
+      )}
+    </Hero>
     <section className="section"><div className="shell">
       <div className="content-layout">
         <article className="content-card">
           <div className="company-mark"><CompanyLogo name={company.name} logoText={company.logoText} officialWebsite={company.officialWebsite} /><div><h2>{company.name}</h2><p>{countryName} · {cat?.name || company.category}</p></div></div>
-          {lgQuickLinks.length > 0 && (
-            <section aria-labelledby="lg-quick-support">
-              <h2 id="lg-quick-support">LG India warranty and repair quick links</h2>
-              {lgQuickLinks.map(({ url, label, hint }) => (
-                <TrackedLink className="official-link" href={url} eventName="official_support_click" params={{ country: countryCode, company: slug, locale, link_label: label }} key={url}>
-                  <span>{label}<small>{new URL(url).hostname} · {hint}</small></span>
-                  <ExternalLink aria-hidden="true" />
-                </TrackedLink>
-              ))}
-            </section>
-          )}
           <h2>{d.company.officialInfo}</h2>
           <Info label={d.company.officialWebsite} value={new URL(company.officialWebsite).hostname} />
           <Info label="Official help center" value={new URL(company.helpCenter || company.supportWebsite).hostname} />
