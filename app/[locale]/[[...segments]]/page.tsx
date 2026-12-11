@@ -287,13 +287,20 @@ async function Company({ locale, countryCode, slug }: { locale: Locale; countryC
   const pageSummary = localizedCompanySummary(locale, company.name, countryName, company.summary);
   const labels = companySectionLabels[locale];
   const isEnglishLgIndia = locale === "en" && countryCode === "in" && slug === "lg-india";
-  const lgQuickLinks = isEnglishLgIndia ? [
+  const isEnglishIrctc = locale === "en" && countryCode === "in" && slug === "irctc";
+  const quickLinkItems = isEnglishLgIndia ? [
     { source: "LG India warranty terms", label: "Check warranty terms on LG India", hint: "Have your model, serial number and purchase invoice ready." },
     { source: "LG repair request and status", label: "Book a repair or track a service request on LG India", hint: "Use your existing service-request reference for a status check." }
-  ].flatMap(({ source, label, hint }) => {
+  ] : isEnglishIrctc ? [
+    { source: "IRCTC eQuery submit and track", label: "Open official IRCTC eQuery", hint: "Submit or track a ticket query. Have your PNR and transaction ID ready." }
+  ] : [];
+  const quickLinks = quickLinkItems.flatMap(({ source, label, hint }) => {
     const officialSource = company.sourceLinks.find((item) => item.label === source);
     return officialSource ? [{ url: officialSource.url, label, hint }] : [];
-  }) : [];
+  });
+  const quickLinksHeading = isEnglishIrctc
+    ? { id: "irctc-quick-support", title: "Submit or track a ticket query" }
+    : { id: "lg-quick-support", title: "Official LG India warranty and repair links" };
   const relatedGuideSlugs = [
     ...(company.refundCancellation ? ["refund-not-received"] : []),
     ...(company.deliveryTracking ? ["package-delivered-not-received", "tracking-number-not-working"] : []),
@@ -340,10 +347,10 @@ async function Company({ locale, countryCode, slug }: { locale: Locale; countryC
       title={pageTitle}
       text={isEnglishLgIndia ? "To check warranty coverage, start with your product model, serial number and purchase invoice. Already booked a repair? Have your LG service-request reference ready." : pageSummary}
     >
-      {lgQuickLinks.length > 0 && (
-        <section aria-labelledby="lg-quick-support">
-          <h2 id="lg-quick-support">Official LG India warranty and repair links</h2>
-          {lgQuickLinks.map(({ url, label, hint }) => (
+      {quickLinks.length > 0 && (
+        <section aria-labelledby={quickLinksHeading.id}>
+          <h2 id={quickLinksHeading.id}>{quickLinksHeading.title}</h2>
+          {quickLinks.map(({ url, label, hint }) => (
             <TrackedLink className="official-link" href={url} eventName="official_support_click" params={{ country: countryCode, company: slug, locale, link_label: label }} key={url}>
               <span>{label}<small>{new URL(url).hostname} · {hint}</small></span>
               <ExternalLink aria-hidden="true" />
