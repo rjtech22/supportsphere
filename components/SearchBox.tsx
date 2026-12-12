@@ -14,7 +14,7 @@ export function SearchBox({ locale = "en", compact = false, country }: { locale?
     event.preventDefault();
     const value = query.trim();
     if (!value) return;
-    trackEvent("search", { search_term: value, ...(country ? { country } : {}) });
+    trackEvent("search", { ...(country ? { country } : {}) });
     const countryFilter = country ? `&country=${encodeURIComponent(country)}` : "";
     router.push(`${localePath(locale, "/search")}?q=${encodeURIComponent(value)}${countryFilter}`);
   }

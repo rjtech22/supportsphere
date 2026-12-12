@@ -1,4 +1,7 @@
 {
+  "functions": {
+    "app/api/analytics/route.ts": { "supportsCancellation": true }
+  },
   "crons": [
     { "path": "/api/automation/verify-support-links", "schedule": "0 3 * * 0" }
   ]

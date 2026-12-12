@@ -56,6 +56,10 @@ const nextConfig: NextConfig = {
           { key: "X-Frame-Options", value: "SAMEORIGIN" },
           { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()" }
         ]
+      },
+      {
+        source: "/:locale(en|ta|hi|fr)/search",
+        headers: [{ key: "Referrer-Policy", value: "no-referrer" }]
       }
     ];
   }

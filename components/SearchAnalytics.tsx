@@ -1,14 +1,24 @@
 "use client";
 
 import { useEffect } from "react";
-import { trackEvent } from "@/lib/analytics";
+import { analyticsConsentStatus, analyticsStorageKey, trackSearchResults } from "@/lib/analytics";
 
 export function SearchAnalytics({ query, resultCount }: { query: string; resultCount: number }) {
   useEffect(() => {
-    const searchTerm = query.trim();
-    if (!searchTerm) return;
-    trackEvent("search_results", { search_term: searchTerm, result_count: resultCount });
-    if (resultCount === 0) trackEvent("no_result_search", { search_term: searchTerm });
+    if (!query.trim()) return;
+    function track() {
+      if (new URLSearchParams(location.search).get("q")?.trim() === query.trim()) trackSearchResults(resultCount);
+    }
+    function onStorage(event: StorageEvent) {
+      if (analyticsStorageKey(event.key)) track();
+    }
+    track();
+    window.addEventListener(analyticsConsentStatus, track);
+    window.addEventListener("storage", onStorage);
+    return () => {
+      window.removeEventListener(analyticsConsentStatus, track);
+      window.removeEventListener("storage", onStorage);
+    };
   }, [query, resultCount]);
   return null;
 }

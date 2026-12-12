@@ -3,7 +3,6 @@ import { notFound } from "next/navigation";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { Analytics } from "@/components/Analytics";
-import { RouteAnalytics } from "@/components/RouteAnalytics";
 import { AdSenseLoader, ConsentManager } from "@/components/ConsentManager";
 import { isLocale, locales } from "@/lib/i18n";
 import { siteConfig } from "@/lib/site";
@@ -28,5 +27,5 @@ export default async function LocaleLayout({ children, params }: { children: Rea
   const adsenseEnabled = process.env.NEXT_PUBLIC_ADSENSE_ENABLED === "true" && process.env.NEXT_PUBLIC_GOOGLE_CERTIFIED_CMP_CONFIGURED === "true";
   const skipLabel = { en: "Skip to content", ta: "உள்ளடக்கத்திற்குச் செல்லவும்", hi: "मुख्य सामग्री पर जाएँ", fr: "Aller au contenu" }[locale];
   const organizationLd = { "@context": "https://schema.org", "@type": "Organization", name: siteConfig.name, url: siteConfig.url, logo: `${siteConfig.url}/resolvenexa-logo.png`, description: siteConfig.description };
-  return <html lang={locale} dir="ltr" suppressHydrationWarning><body><a className="skip-link" href="#main-content">{skipLabel}</a><Header locale={locale} /><main id="main-content" tabIndex={-1}>{children}</main><Footer locale={locale} /><Analytics /><RouteAnalytics /><ConsentManager /><AdSenseLoader client={adsense} enabled={adsenseEnabled} /><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationLd) }} /></body></html>;
+  return <html lang={locale} dir="ltr" suppressHydrationWarning><body><a className="skip-link" href="#main-content">{skipLabel}</a><Header locale={locale} /><main id="main-content" tabIndex={-1}>{children}</main><Footer locale={locale} /><Analytics /><ConsentManager /><AdSenseLoader client={adsense} enabled={adsenseEnabled} /><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationLd) }} /></body></html>;
 }
