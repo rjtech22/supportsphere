@@ -316,7 +316,7 @@ async function Company({ locale, countryCode, slug }: { locale: Locale; countryC
     { source: "LG India warranty terms", label: "Check warranty terms on LG India", hint: "Have your model, serial number and purchase invoice ready." },
     { source: "LG repair request and status", label: "Book a repair or track a service request on LG India", hint: "Use your existing service-request reference for a status check." }
   ] : isEnglishIrctc ? [
-    { source: "IRCTC eQuery submit and track", label: "Open official IRCTC eQuery", hint: "Submit or track a ticket query. Have your PNR and transaction ID ready." }
+    { source: "IRCTC eQuery submit and track", label: "Open the official IRCTC eQuery portal", hint: "Already submitted a query? Choose Check E-query Status and verify using your registered email address or mobile number." }
   ] : [];
   const quickLinks = quickLinkItems.flatMap(({ source, label, hint }) => {
     const officialSource = company.sourceLinks.find((item) => item.label === source);
@@ -333,7 +333,7 @@ async function Company({ locale, countryCode, slug }: { locale: Locale; countryC
     : isEnglishLenovoUs
     ? { id: "lenovo-us-quick-support", title: "Choose the right Lenovo support option" }
     : isEnglishIrctc
-    ? { id: "irctc-quick-support", title: "Submit or track a ticket query" }
+    ? { id: "irctc-quick-support", title: "Submit a ticket query or check IRCTC eQuery status" }
     : { id: "lg-quick-support", title: "Official LG India warranty and repair links" };
   const relatedGuideSlugs = [
     ...(company.refundCancellation ? ["refund-not-received"] : []),
