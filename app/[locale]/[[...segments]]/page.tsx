@@ -294,7 +294,10 @@ async function Company({ locale, countryCode, slug }: { locale: Locale; countryC
   const isEnglishDellIndia = locale === "en" && countryCode === "in" && slug === "dell" && company.verificationStatus === "Verified";
   const isEnglishSamsungIndia = locale === "en" && countryCode === "in" && slug === "samsung" && company.verificationStatus === "Verified";
   const isEnglishUpsUs = locale === "en" && countryCode === "us" && slug === "ups" && company.verificationStatus === "Verified";
-  const quickLinkItems = isEnglishUpsUs ? [
+  const isEnglishRoyalMail = locale === "en" && countryCode === "gb" && slug === "royal-mail" && company.verificationStatus === "Verified";
+  const quickLinkItems = isEnglishRoyalMail ? [
+    { source: "Royal Mail tracking", label: "Check your delivery on Royal Mail", hint: "Enter your tracking reference and open the latest delivery update." }
+  ] : isEnglishUpsUs ? [
     { source: "File a UPS claim", label: "Open UPS Claims and select View Existing Claim", hint: "If you shipped the package, sign in to check progress and look for any requests for documents or photos." }
   ] : isEnglishSamsungIndia ? [
     { source: "Samsung India Track My Repair", label: "Track your Samsung repair", hint: "Enter the Service Request Number and the phone number or email linked to your repair. Look for the reference in the confirmation SMS or on the repair receipt." },
@@ -319,7 +322,9 @@ async function Company({ locale, countryCode, slug }: { locale: Locale; countryC
     const officialSource = company.sourceLinks.find((item) => item.label === source);
     return officialSource ? [{ url: officialSource.url, label, hint }] : [];
   });
-  const quickLinksHeading = isEnglishUpsUs
+  const quickLinksHeading = isEnglishRoyalMail
+    ? { id: "royal-mail-missing-parcel", title: "What to do if your Royal Mail parcel is missing" }
+    : isEnglishUpsUs
     ? { id: "ups-claim-status", title: "How to check your UPS claim status" }
     : isEnglishSamsungIndia
     ? { id: "samsung-india-quick-support", title: "Check your Samsung repair status" }
@@ -379,6 +384,7 @@ async function Company({ locale, countryCode, slug }: { locale: Locale; countryC
       {quickLinks.length > 0 && (
         <section aria-labelledby={quickLinksHeading.id}>
           <h2 id={quickLinksHeading.id}>{quickLinksHeading.title}</h2>
+          {isEnglishRoyalMail && <p>If tracking says delivered, check the delivery details for a Safeplace, neighbour or signature where available. If an online order is still missing, send the retailer your order number and the latest tracking update. If you sent the item yourself, keep your proof of posting for Royal Mail.</p>}
           {isEnglishUpsUs && <p>Already filed a claim? Keep the claim reference from your confirmation and the shipment tracking number handy. If you received the package or were expecting it, ask the retailer or sender who shipped it for an update on the existing claim.</p>}
           {quickLinks.map(({ url, label, hint }) => (
             <TrackedLink className="official-link" href={url} eventName="official_support_click" params={{ country: countryCode, company: slug, locale, link_label: label }} key={url}>
