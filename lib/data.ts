@@ -227,7 +227,7 @@ export const guides: Guide[] = [
     faqs: [["Can an order always be cancelled before delivery?", "No. Eligibility depends on the seller, item and fulfilment stage shown in the official order flow."], ["Is cancelling a subscription the same as requesting a refund?", "No. Stopping renewal and requesting a refund are often separate actions."]]
   },
   {
-    slug: "how-to-escalate-customer-complaint", title: "How to Escalate a Customer Complaint", category: "escalation", readTime: "12 min", updatedAt: "2026-11-11",
+    slug: "how-to-escalate-customer-complaint", title: "How to Escalate a Customer Complaint", category: "escalation", readTime: "12 min", updatedAt: "2026-12-13",
     description: "Follow clear complaint escalation steps, organise evidence, request senior review and use an email template for an unresolved customer service issue.",
     keywords: ["how to escalate a customer complaint", "customer complaint escalation", "complaint escalation email", "customer service escalation process", "formal complaint escalation"],
     sections: [
@@ -240,7 +240,9 @@ export const guides: Guide[] = [
         "The appropriate department cannot be reached through normal support channels"
       ] },
       { heading: "Complete the first-level support process", body: "Start through the company’s official website, app, email or verified phone route. Explain the problem clearly and request a complaint or case reference. Keep the date, channel, response and promised action. If a case already exists, preserve that history instead of opening duplicates unless the company tells you to start a new request." },
-      { heading: "Follow up on the existing complaint", body: "When the company’s published timeframe has passed, reply through the original case. Quote the reference number and explain what remains unresolved. Ask for the current status, reason for the delay, action still required and the next expected update. Keep the message factual and focused." },
+      { heading: "What to do if the company misses its promised response date", body: "Reply through the original case when the date the company gave you has passed. Include the complaint reference, the promised date and the part of the issue that is still unresolved. Ask who is handling the case, what action is pending and when you should expect a written update. If the company lists an escalation contact for your issue, use that route and include the same case history.", bullets: [
+        "Example for a delayed refund: “I’m following up on complaint [reference]. I was told I would receive an update by [date]. My refund is still outstanding. Please confirm who is reviewing the case and when I can expect a written decision.”"
+      ] },
       { heading: "Request a supervisor or senior review", body: "If first-line support cannot resolve the issue, ask for a supervisor, complaints team or senior support review. Explain why the previous response did not address the evidence and state the outcome you are requesting. A senior review does not guarantee a particular result, but it gives the company another opportunity to examine the case." },
       { heading: "Use the formal grievance or appeal route", body: "Check the company’s official website for Complaints, Grievance Redressal, Escalation Matrix, Customer Relations or Appeals. Follow the published process and include the original complaint number, previous responses and relevant evidence. Do not rely on contact details copied from unofficial directories or unverified social accounts." },
       { heading: "Prepare a clear evidence file", body: "Organize only the information needed to understand and verify the complaint. Redact unrelated personal and financial details before sharing documents through the verified official channel.", bullets: [
