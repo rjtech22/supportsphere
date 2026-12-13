@@ -293,7 +293,10 @@ async function Company({ locale, countryCode, slug }: { locale: Locale; countryC
   const isEnglishLenovoUs = locale === "en" && countryCode === "us" && slug === "lenovo" && company.verificationStatus === "Verified";
   const isEnglishDellIndia = locale === "en" && countryCode === "in" && slug === "dell" && company.verificationStatus === "Verified";
   const isEnglishSamsungIndia = locale === "en" && countryCode === "in" && slug === "samsung" && company.verificationStatus === "Verified";
-  const quickLinkItems = isEnglishSamsungIndia ? [
+  const isEnglishUpsUs = locale === "en" && countryCode === "us" && slug === "ups" && company.verificationStatus === "Verified";
+  const quickLinkItems = isEnglishUpsUs ? [
+    { source: "File a UPS claim", label: "Open UPS Claims and select View Existing Claim", hint: "If you shipped the package, sign in to check progress and look for any requests for documents or photos." }
+  ] : isEnglishSamsungIndia ? [
     { source: "Samsung India Track My Repair", label: "Track your Samsung repair", hint: "Enter the Service Request Number and the phone number or email linked to your repair. Look for the reference in the confirmation SMS or on the repair receipt." },
     { source: "Samsung India Support", label: "Get help finding your repair reference", hint: "Contact Samsung through its India support page if you cannot find the reference or the tracker shows no result." },
     { source: "Find a Samsung service centre", label: "Find an authorised Samsung service centre", hint: "Use the official finder if you need to arrange service for your device." }
@@ -316,7 +319,9 @@ async function Company({ locale, countryCode, slug }: { locale: Locale; countryC
     const officialSource = company.sourceLinks.find((item) => item.label === source);
     return officialSource ? [{ url: officialSource.url, label, hint }] : [];
   });
-  const quickLinksHeading = isEnglishSamsungIndia
+  const quickLinksHeading = isEnglishUpsUs
+    ? { id: "ups-claim-status", title: "How to check your UPS claim status" }
+    : isEnglishSamsungIndia
     ? { id: "samsung-india-quick-support", title: "Check your Samsung repair status" }
     : isEnglishDellIndia
     ? { id: "dell-india-quick-support", title: "Check your Dell warranty or track a repair" }
@@ -374,6 +379,7 @@ async function Company({ locale, countryCode, slug }: { locale: Locale; countryC
       {quickLinks.length > 0 && (
         <section aria-labelledby={quickLinksHeading.id}>
           <h2 id={quickLinksHeading.id}>{quickLinksHeading.title}</h2>
+          {isEnglishUpsUs && <p>Already filed a claim? Keep the claim reference from your confirmation and the shipment tracking number handy. If you received the package or were expecting it, ask the retailer or sender who shipped it for an update on the existing claim.</p>}
           {quickLinks.map(({ url, label, hint }) => (
             <TrackedLink className="official-link" href={url} eventName="official_support_click" params={{ country: countryCode, company: slug, locale, link_label: label }} key={url}>
               <span>{label}<small>{new URL(url).hostname} · {hint}</small></span>
