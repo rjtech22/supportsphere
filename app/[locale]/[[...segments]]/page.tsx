@@ -99,7 +99,7 @@ const clickFocusedCompanyDescriptions: Record<string, string> = {
   "in:dell": "Check Dell warranty coverage in India using your Service Tag. Find official Dell links to start an eligible repair or track an existing service request.",
   "in:hp": "Check an HP warranty in India, start an official repair and follow repair status using verified HP Support routes.",
   "in:lenovo": "Check Lenovo warranty and repair status in India using official warranty-lookup and repair-tracking links.",
-  "in:samsung": "Find official Samsung India repair booking, repair-status tracking and authorised service-centre links.",
+  "in:samsung": "Track your Samsung India repair with your Service Request Number. Find the official tracker, where to look for your reference, and how to get help if it is missing.",
   "in:apple": "Start an Apple India repair, find the Case or Repair ID and check current repair status through official Apple Support.",
   "in:phonepe": "Find official PhonePe help when a transaction failed after money was deducted, including ticket and grievance follow-up steps.",
   "in:google-pay": "Use verified Google Pay India support for a failed transaction complaint, ticket follow-up and payment-status help.",
@@ -292,7 +292,12 @@ async function Company({ locale, countryCode, slug }: { locale: Locale; countryC
   const isEnglishIrctc = locale === "en" && countryCode === "in" && slug === "irctc";
   const isEnglishLenovoUs = locale === "en" && countryCode === "us" && slug === "lenovo" && company.verificationStatus === "Verified";
   const isEnglishDellIndia = locale === "en" && countryCode === "in" && slug === "dell" && company.verificationStatus === "Verified";
-  const quickLinkItems = isEnglishDellIndia ? [
+  const isEnglishSamsungIndia = locale === "en" && countryCode === "in" && slug === "samsung" && company.verificationStatus === "Verified";
+  const quickLinkItems = isEnglishSamsungIndia ? [
+    { source: "Samsung India Track My Repair", label: "Track your Samsung repair", hint: "Enter the Service Request Number and the phone number or email linked to your repair. Look for the reference in the confirmation SMS or on the repair receipt." },
+    { source: "Samsung India Support", label: "Get help finding your repair reference", hint: "Contact Samsung through its India support page if you cannot find the reference or the tracker shows no result." },
+    { source: "Find a Samsung service centre", label: "Find an authorised Samsung service centre", hint: "Use the official finder if you need to arrange service for your device." }
+  ] : isEnglishDellIndia ? [
     { source: "Dell India warranty check", label: "Check Dell warranty with your Service Tag", hint: "Keep the device’s Service Tag ready to see coverage and the expiry date." },
     { source: "Create an in-warranty support request", label: "Start an eligible Dell repair request", hint: "Identify the device and have the symptom and any diagnostic error code ready." },
     { source: "Dell India service request status", label: "Track your Dell service request or repair", hint: "Use your existing service-request number, Service Tag, or dispatch number." }
@@ -311,7 +316,9 @@ async function Company({ locale, countryCode, slug }: { locale: Locale; countryC
     const officialSource = company.sourceLinks.find((item) => item.label === source);
     return officialSource ? [{ url: officialSource.url, label, hint }] : [];
   });
-  const quickLinksHeading = isEnglishDellIndia
+  const quickLinksHeading = isEnglishSamsungIndia
+    ? { id: "samsung-india-quick-support", title: "Check your Samsung repair status" }
+    : isEnglishDellIndia
     ? { id: "dell-india-quick-support", title: "Check your Dell warranty or track a repair" }
     : isEnglishLenovoUs
     ? { id: "lenovo-us-quick-support", title: "Choose the right Lenovo support option" }

@@ -304,15 +304,20 @@ export const priorityCompanies: GlobalCompany[] = [
   {
     slug: "samsung", name: "Samsung India", country: "in", category: "electronics", logoText: "SAM",
     aliases: ["Samsung repair status India", "Samsung India support", "Samsung track repair"], regions: ["India"], supportTypes: ["repair booking", "repair status", "warranty", "service centre"],
-    summary: "Official Samsung India support for product help, repair booking, repair-status tracking and authorised service-centre searches.",
+    summary: "Track an existing Samsung India repair with your Service Request Number and the phone number or email linked to the case. For a new repair, start with Samsung India Support or find an authorised service centre.",
     officialWebsite: "https://www.samsung.com/in/", supportWebsite: "https://www.samsung.com/in/support/", helpCenter: "https://www.samsung.com/in/support/",
     warranty: "Use Samsung India's product support and official service routes for warranty or repair questions. Available features and repair options can vary by product, model and region.",
     complaintSteps: ["Identify the Samsung product, model and serial number or IMEI.", "Use Samsung India Support for troubleshooting or a repair request.", "Save the service-request reference supplied by Samsung.", "Use Samsung's Track My Repair route with the requested reference and contact information."],
     escalation: "If a Samsung India repair status does not progress, follow up through Samsung Support with the existing service-request reference, product details and the latest status.",
-    verifiedAt: "2026-11-27", verificationStatus: "Verified",
+    verifiedAt: "2026-12-13", verificationStatus: "Verified",
     sourceLinks: [{ label: "Samsung India Support", url: "https://www.samsung.com/in/support/" }, { label: "Samsung India Track My Repair", url: "https://www.samsung.com/in/support/your-service/track-repair-sms" }, { label: "Find a Samsung service centre", url: "https://www.samsung.com/in/support/service-center/" }],
     commonIssues: ["Repair booking", "Repair status", "Warranty information", "Service centre"],
-    faqs: [{ question: "How do I check a Samsung repair status in India?", answer: "Use Samsung India's official Track My Repair route with the service-request reference and contact information requested on the form." }, { question: "Where should I book a Samsung repair?", answer: "Start from Samsung India Support or its authorised service-centre search rather than an unverified local listing." }, { question: "What should I keep for repair follow-up?", answer: "Keep the service-request reference, model, serial number or IMEI and the latest repair update." }]
+    faqs: [
+      { question: "How do I check my Samsung repair status in India?", answer: "Open Samsung India’s Track My Repair page. Enter the Service Request Number and choose the email address or phone number linked to the repair." },
+      { question: "Where do I find my Samsung Service Request Number?", answer: "Look for the reference in Samsung’s confirmation SMS or on the repair receipt. If you still cannot find it, use Samsung India Support to ask for help locating the existing repair." },
+      { question: "Where should I book a Samsung repair?", answer: "Start from Samsung India Support or use its authorised service-centre finder. If you already have a repair case, use that reference to check its status before opening another request." },
+      { question: "What should I keep for repair follow-up?", answer: "Keep the service-request reference, model, serial number or IMEI and the latest repair update. Share identifiers only through an official Samsung support channel." }
+    ]
   },
   {
     slug: "apple", name: "Apple India", country: "in", category: "electronics", logoText: "APL",
