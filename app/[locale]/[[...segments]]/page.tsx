@@ -62,6 +62,7 @@ function meta(locale: Locale, path: string, title: string, description: string, 
 }
 
 function companyPageTitle(locale: Locale, company: string, country: string) {
+  if (locale === "en" && company === "Lenovo" && country === "United States") return "Lenovo US Customer Service, Warranty & Repair Status";
   if (locale === "en" && company === "Amazon" && country === "United States") return "Amazon Customer Service & Support in the US";
   if (locale === "en" && company === "LG India") return "Check LG Warranty in India & Track Repairs";
   if (locale === "en" && company === "FedEx") return "FedEx Customer Service, Tracking & Claims (US)";
@@ -87,6 +88,7 @@ function companyPageTitle(locale: Locale, company: string, country: string) {
 }
 
 const clickFocusedCompanyDescriptions: Record<string, string> = {
+  "us:lenovo": "Contact Lenovo US customer service through official links. Check your device warranty, track an existing repair, or get help with a Lenovo.com order.",
   "us:amazon": "Find official Amazon US customer service links and practical help for orders, missing packages, returns, refunds and unresolved support cases.",
   "in:lg-india": "Check LG India warranty terms with your model, serial number and invoice. Use official LG links to book a repair or check your service request status.",
   "us:fedex": "Find official FedEx US customer service, tracking help and claims guidance for delayed, missing, damaged or delivered-but-not-received packages.",
@@ -288,7 +290,13 @@ async function Company({ locale, countryCode, slug }: { locale: Locale; countryC
   const labels = companySectionLabels[locale];
   const isEnglishLgIndia = locale === "en" && countryCode === "in" && slug === "lg-india";
   const isEnglishIrctc = locale === "en" && countryCode === "in" && slug === "irctc";
-  const quickLinkItems = isEnglishLgIndia ? [
+  const isEnglishLenovoUs = locale === "en" && countryCode === "us" && slug === "lenovo" && company.verificationStatus === "Verified";
+  const quickLinkItems = isEnglishLenovoUs ? [
+    { source: "Lenovo Contact Us", label: "Contact Lenovo for device support", hint: "Enter your serial number or select your product to see the support options for your device." },
+    { source: "Lenovo warranty lookup", label: "Check Lenovo warranty coverage", hint: "Use your device serial number to look up its warranty details." },
+    { source: "Lenovo repair status", label: "Track an existing Lenovo repair", hint: "Have your repair ticket, serial number, or IMEI ready." },
+    { source: "Lenovo US order support", label: "Get help with a Lenovo.com order", hint: "Use this route for a Lenovo.com purchase. Keep your order number handy." }
+  ] : isEnglishLgIndia ? [
     { source: "LG India warranty terms", label: "Check warranty terms on LG India", hint: "Have your model, serial number and purchase invoice ready." },
     { source: "LG repair request and status", label: "Book a repair or track a service request on LG India", hint: "Use your existing service-request reference for a status check." }
   ] : isEnglishIrctc ? [
@@ -298,7 +306,9 @@ async function Company({ locale, countryCode, slug }: { locale: Locale; countryC
     const officialSource = company.sourceLinks.find((item) => item.label === source);
     return officialSource ? [{ url: officialSource.url, label, hint }] : [];
   });
-  const quickLinksHeading = isEnglishIrctc
+  const quickLinksHeading = isEnglishLenovoUs
+    ? { id: "lenovo-us-quick-support", title: "Choose the right Lenovo support option" }
+    : isEnglishIrctc
     ? { id: "irctc-quick-support", title: "Submit or track a ticket query" }
     : { id: "lg-quick-support", title: "Official LG India warranty and repair links" };
   const relatedGuideSlugs = [

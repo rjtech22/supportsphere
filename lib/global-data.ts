@@ -277,16 +277,29 @@ const baseCompanies: GlobalCompany[] = [
   },
   {
     slug: "lenovo", name: "Lenovo", country: "us", category: "electronics", logoText: "LEN",
-    aliases: ["Lenovo Support", "ThinkPad support", "Lenovo warranty"], regions: ["United States"], supportTypes: ["drivers", "diagnostics", "warranty", "repair", "contact support"],
-    summary: "Official Lenovo US support for laptops, desktops, tablets, drivers, diagnostics, warranty lookup, repairs and repair status.",
+    aliases: ["Lenovo Support", "ThinkPad support", "Lenovo warranty", "Lenovo customer service", "Lenovo repair status"], regions: ["United States"], supportTypes: ["drivers", "diagnostics", "warranty", "repair", "contact support"],
+    summary: "Find official Lenovo US customer service for device troubleshooting, warranty checks and repair updates. Use Lenovo Order Support for help with a Lenovo.com purchase.",
     officialWebsite: "https://www.lenovo.com/us/en/", supportWebsite: "https://support.lenovo.com/us/en/", helpCenter: "https://support.lenovo.com/us/en/", tollFree: "1-855-253-6686 (option 1)",
     warranty: "Use Lenovo Warranty Lookup with the device serial number. Support options and repair coverage depend on the identified product and current warranty or service entitlement.",
     complaintSteps: ["Identify the device with its serial number or product selector.", "Use Troubleshoot & Diagnose or find the matching drivers and documentation.", "Open Contact Us or the repair route for unresolved hardware issues.", "Keep the case or repair reference and check its status online."],
     escalation: "Return to Lenovo Support with the serial number and existing case or repair reference. Include diagnostic results and the remedy requested.",
-    verifiedAt: "2026-11-05", verificationStatus: "Verified",
-    sourceLinks: [{ label: "Lenovo Support US", url: "https://support.lenovo.com/us/en/" }, { label: "Lenovo authorized service providers", url: "https://support.lenovo.com/us/en/lenovo-service-provider" }, { label: "Lenovo warranty lookup", url: "https://pcsupport.lenovo.com/us/en/warranty-lookup" }, { label: "Lenovo Contact Us", url: "https://support.lenovo.com/us/en/contact-us" }],
-    commonIssues: ["Laptop troubleshooting", "Drivers and BIOS", "Warranty lookup", "Repair request", "Repair status"],
-    faqs: [{ question: "How do I check a Lenovo warranty?", answer: "Use Lenovo's official Warranty Lookup and enter or detect the device serial number." }, { question: "Where can I find Lenovo drivers?", answer: "Identify the product on Lenovo Support and open Drivers & Software for that exact model and operating system." }, { question: "How do I escalate a Lenovo repair issue?", answer: "Follow up through Lenovo Support with the serial number, existing repair or case reference, diagnostic evidence and requested remedy." }]
+    verifiedAt: "2026-12-13", verificationStatus: "Verified",
+    sourceLinks: [
+      { label: "Lenovo Support US", url: "https://support.lenovo.com/us/en/" },
+      { label: "Lenovo Contact Us", url: "https://support.lenovo.com/us/en/contact-us" },
+      { label: "Lenovo warranty lookup", url: "https://pcsupport.lenovo.com/us/en/warranty-lookup" },
+      { label: "Lenovo repair status", url: "https://support.lenovo.com/us/en/track-repair-status" },
+      { label: "Lenovo US order support", url: "https://www.lenovo.com/us/en/contact/order-support/" },
+      { label: "Lenovo authorized service providers", url: "https://support.lenovo.com/us/en/lenovo-service-provider" }
+    ],
+    commonIssues: ["Laptop troubleshooting", "Drivers and BIOS", "Warranty lookup", "Repair request", "Repair status", "Lenovo.com order help"],
+    faqs: [
+      { question: "How do I contact Lenovo US customer service?", answer: "Open Lenovo Contact Us and identify your device to see available technical support options. For a Lenovo.com purchase, use Lenovo US Order Support with your order number." },
+      { question: "How do I check a Lenovo warranty?", answer: "Enter or detect your device serial number in Lenovo Warranty Lookup. If the warranty details look wrong, use the warranty correction option on Lenovo Contact Us and keep your proof of purchase handy." },
+      { question: "How do I track an existing Lenovo repair?", answer: "Use Lenovo Repair Status with your repair ticket, serial number, or IMEI. If you need to follow up, keep the original repair reference and the latest status handy." },
+      { question: "Where can I find Lenovo drivers?", answer: "Identify the product on Lenovo Support and open Drivers & Software for that exact model and operating system." },
+      { question: "How do I escalate a Lenovo repair issue?", answer: "Follow up through Lenovo Support with the serial number, existing repair or case reference, diagnostic evidence and requested remedy." }
+    ]
   },
   {
     slug: "paypal", name: "PayPal", country: "us", category: "banking", logoText: "PP",
