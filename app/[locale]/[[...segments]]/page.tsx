@@ -70,7 +70,7 @@ function companyPageTitle(locale: Locale, company: string, country: string) {
   if (locale === "en" && company === "UPS") return "UPS Customer Service, Tracking & Claims (US)";
   if (locale === "en" && company === "State Bank of India") return "SBI CRCF Complaint & Customer Care India";
   if (locale === "en" && company === "IRCTC") return "IRCTC eQuery, Refund & TDR Support";
-  if (locale === "en" && company === "Dell India") return "Dell India Warranty & Repair Support";
+  if (locale === "en" && company === "Dell India") return "Dell Warranty Check India & Repair Status";
   if (locale === "en" && company === "HP India") return "HP Warranty Check & Repair Support India";
   if (locale === "en" && company === "Lenovo India") return "Lenovo Warranty & Repair Status India";
   if (locale === "en" && company === "Samsung India") return "Samsung Repair Status & Support India";
@@ -96,7 +96,7 @@ const clickFocusedCompanyDescriptions: Record<string, string> = {
   "us:ups": "Find official UPS US customer service, tracking and claim links for missing, delayed or damaged packages, plus claim follow-up guidance.",
   "in:sbi": "Use SBI's official CRCF complaint form, check complaint-status options and find verified customer-care routes for transaction, card and digital-banking issues.",
   "in:irctc": "Open the official IRCTC eQuery route and find practical help for ticket queries, cancellations, TDR filing and pending railway-ticket refunds.",
-  "in:dell": "Use official Dell India warranty, diagnostics and service-request links to start a repair and follow an existing repair case.",
+  "in:dell": "Check Dell warranty coverage in India using your Service Tag. Find official Dell links to start an eligible repair or track an existing service request.",
   "in:hp": "Check an HP warranty in India, start an official repair and follow repair status using verified HP Support routes.",
   "in:lenovo": "Check Lenovo warranty and repair status in India using official warranty-lookup and repair-tracking links.",
   "in:samsung": "Find official Samsung India repair booking, repair-status tracking and authorised service-centre links.",
@@ -291,7 +291,12 @@ async function Company({ locale, countryCode, slug }: { locale: Locale; countryC
   const isEnglishLgIndia = locale === "en" && countryCode === "in" && slug === "lg-india";
   const isEnglishIrctc = locale === "en" && countryCode === "in" && slug === "irctc";
   const isEnglishLenovoUs = locale === "en" && countryCode === "us" && slug === "lenovo" && company.verificationStatus === "Verified";
-  const quickLinkItems = isEnglishLenovoUs ? [
+  const isEnglishDellIndia = locale === "en" && countryCode === "in" && slug === "dell" && company.verificationStatus === "Verified";
+  const quickLinkItems = isEnglishDellIndia ? [
+    { source: "Dell India warranty check", label: "Check Dell warranty with your Service Tag", hint: "Keep the device’s Service Tag ready to see coverage and the expiry date." },
+    { source: "Create an in-warranty support request", label: "Start an eligible Dell repair request", hint: "Identify the device and have the symptom and any diagnostic error code ready." },
+    { source: "Dell India service request status", label: "Track your Dell service request or repair", hint: "Use your existing service-request number, Service Tag, or dispatch number." }
+  ] : isEnglishLenovoUs ? [
     { source: "Lenovo Contact Us", label: "Contact Lenovo for device support", hint: "Enter your serial number or select your product to see the support options for your device." },
     { source: "Lenovo warranty lookup", label: "Check Lenovo warranty coverage", hint: "Use your device serial number to look up its warranty details." },
     { source: "Lenovo repair status", label: "Track an existing Lenovo repair", hint: "Have your repair ticket, serial number, or IMEI ready." },
@@ -306,7 +311,9 @@ async function Company({ locale, countryCode, slug }: { locale: Locale; countryC
     const officialSource = company.sourceLinks.find((item) => item.label === source);
     return officialSource ? [{ url: officialSource.url, label, hint }] : [];
   });
-  const quickLinksHeading = isEnglishLenovoUs
+  const quickLinksHeading = isEnglishDellIndia
+    ? { id: "dell-india-quick-support", title: "Check your Dell warranty or track a repair" }
+    : isEnglishLenovoUs
     ? { id: "lenovo-us-quick-support", title: "Choose the right Lenovo support option" }
     : isEnglishIrctc
     ? { id: "irctc-quick-support", title: "Submit or track a ticket query" }

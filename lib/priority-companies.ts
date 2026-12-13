@@ -253,16 +253,27 @@ export const priorityCompanies: GlobalCompany[] = [
   },
   {
     slug: "dell", name: "Dell India", country: "in", category: "electronics", logoText: "DELL",
-    aliases: ["Dell India support", "Dell India warranty repair", "Dell service request India"], regions: ["India"], supportTypes: ["warranty", "repair", "service request", "diagnostics"],
-    summary: "Official Dell India support for warranty checks, diagnostics, in-warranty repair requests and service-request status.",
+    aliases: ["Dell India support", "Dell warranty check India", "Dell India warranty repair", "Dell service request India"], regions: ["India"], supportTypes: ["warranty", "repair", "service request", "diagnostics"],
+    summary: "Check your Dell warranty in India with the device Service Tag. If you already have a repair case, use Dell’s service-request tracker to follow the latest status.",
     officialWebsite: "https://www.dell.com/en-in", supportWebsite: "https://www.dell.com/support/home/en-in", helpCenter: "https://www.dell.com/support/home/en-in",
     warranty: "Use Dell India Support with the product Service Tag to review the available warranty information, run diagnostics and open an eligible support request. Repair options depend on the product, coverage and Dell's assessment.",
     complaintSteps: ["Find the Dell Service Tag and keep the purchase record available.", "Open Dell India Support and identify the product.", "Run the relevant diagnostics or create the support request offered for the product.", "Save the service-request number and use it to follow the repair or dispatch status."],
     escalation: "If a Dell India warranty repair remains unresolved, follow up through Dell Support with the existing service-request number, Service Tag, diagnostic result and requested next step.",
-    verifiedAt: "2026-11-27", verificationStatus: "Verified",
-    sourceLinks: [{ label: "Dell India Support Home", url: "https://www.dell.com/support/home/en-in" }, { label: "Create an in-warranty support request", url: "https://www.dell.com/support/kbdoc/en-in/000132371/how-to-create-a-support-request-online-for-dell-emc" }],
+    verifiedAt: "2026-12-13", verificationStatus: "Verified",
+    sourceLinks: [
+      { label: "Dell India Support Home", url: "https://www.dell.com/support/home/en-in" },
+      { label: "Dell India warranty check", url: "https://www.dell.com/support/contractservices/en-in/" },
+      { label: "Create an in-warranty support request", url: "https://www.dell.com/support/kbdoc/en-in/000132371/how-to-create-a-support-request-online-for-dell-emc" },
+      { label: "Dell India service request status", url: "https://www.dell.com/support/incidents-online/en-in/srsearch" }
+    ],
     commonIssues: ["Warranty check", "Hardware diagnostics", "Warranty repair", "Service request status"],
-    faqs: [{ question: "How do I start a Dell India warranty repair?", answer: "Open Dell India Support, identify the product with its Service Tag and use the diagnostics or support-request option available for that product." }, { question: "What should I keep for a Dell repair follow-up?", answer: "Keep the Service Tag, diagnostic result and existing service-request or dispatch reference." }, { question: "Does every Dell fault qualify for warranty repair?", answer: "No. The available remedy depends on the product, current coverage, fault and Dell's assessment." }]
+    faqs: [
+      { question: "How do I check my Dell warranty in India?", answer: "Open Dell India’s warranty checker and enter the Service Tag. Compare the coverage and expiry date with your device and purchase record before opening a repair request." },
+      { question: "How do I check my Dell service request status?", answer: "Open Dell India Service Requests and select the identifier you have. Use your service-request number, Service Tag or dispatch number to look up the existing case." },
+      { question: "How do I start a Dell India warranty repair?", answer: "Open Dell India Support, identify the product with its Service Tag and use the diagnostics or support-request option available for that product." },
+      { question: "What should I keep for a Dell repair follow-up?", answer: "Keep the Service Tag, diagnostic result and existing service-request or dispatch reference." },
+      { question: "Does every Dell fault qualify for warranty repair?", answer: "No. The available remedy depends on the product, current coverage, fault and Dell's assessment." }
+    ]
   },
   {
     slug: "hp", name: "HP India", country: "in", category: "electronics", logoText: "HP",
