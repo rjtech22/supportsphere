@@ -110,7 +110,7 @@ export const companies: Company[] = [
     verifiedAt: "2026-10-29",
     officialDomain: "sbi.co.in",
     officialLinks: [
-      { label: "SBI Customer Request & Complaint Form", url: "https://crcf.sbi.co.in/ccf/", kind: "complaint" },
+      { label: "SBI Request and Complaint Portal", url: "https://crh.sbi.bank.in/", kind: "complaint" },
       { label: "SBI official website", url: "https://sbi.co.in/", kind: "support" }
     ],
     commonIssues: ["Failed transaction", "Card issue", "UPI dispute", "Complaint escalation"],
