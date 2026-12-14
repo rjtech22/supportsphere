@@ -295,7 +295,11 @@ async function Company({ locale, countryCode, slug }: { locale: Locale; countryC
   const isEnglishSamsungIndia = locale === "en" && countryCode === "in" && slug === "samsung" && company.verificationStatus === "Verified";
   const isEnglishUpsUs = locale === "en" && countryCode === "us" && slug === "ups" && company.verificationStatus === "Verified";
   const isEnglishRoyalMail = locale === "en" && countryCode === "gb" && slug === "royal-mail" && company.verificationStatus === "Verified";
-  const quickLinkItems = isEnglishRoyalMail ? [
+  const isEnglishHpIndia = locale === "en" && countryCode === "in" && slug === "hp" && company.verificationStatus === "Verified";
+  const quickLinkItems = isEnglishHpIndia ? [
+    { source: "HP India warranty check", label: "Check your HP warranty", hint: "Enter your HP laptop or printer serial number and choose the country or region where you bought it." },
+    { source: "Dispute an HP warranty status", label: "Get help with an incorrect HP warranty status", hint: "Keep your purchase receipt handy and follow HP’s instructions for products in India." }
+  ] : isEnglishRoyalMail ? [
     { source: "Royal Mail tracking", label: "Check your delivery on Royal Mail", hint: "Enter your tracking reference and open the latest delivery update." }
   ] : isEnglishUpsUs ? [
     { source: "File a UPS claim", label: "Open UPS Claims and select View Existing Claim", hint: "If you shipped the package, sign in to check progress and look for any requests for documents or photos." }
@@ -322,7 +326,9 @@ async function Company({ locale, countryCode, slug }: { locale: Locale; countryC
     const officialSource = company.sourceLinks.find((item) => item.label === source);
     return officialSource ? [{ url: officialSource.url, label, hint }] : [];
   });
-  const quickLinksHeading = isEnglishRoyalMail
+  const quickLinksHeading = isEnglishHpIndia
+    ? { id: "hp-india-warranty-check", title: "How to check your HP warranty in India" }
+    : isEnglishRoyalMail
     ? { id: "royal-mail-missing-parcel", title: "What to do if your Royal Mail parcel is missing" }
     : isEnglishUpsUs
     ? { id: "ups-claim-status", title: "How to check your UPS claim status" }
