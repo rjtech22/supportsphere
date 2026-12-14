@@ -543,6 +543,8 @@ function Guide({ locale, slug }: { locale: Locale; slug: string }) {
     { label: "Write a professional complaint email", href: "/guides/how-to-write-professional-complaint-email" },
     { label: "How to request a refund", href: "/guides/how-to-request-a-refund" },
     { label: "How to request a warranty replacement", href: "/guides/request-warranty-replacement" }
+  ] : slug === "package-delivered-not-received" ? [
+    { label: "FedEx US help for a package marked delivered but missing", href: "/us/companies/fedex#delivery-tracking" }
   ] : slug === "tracking-number-not-working" ? [
     { label: "UPS US tracking and claim support", href: "/us/companies/ups" },
     { label: "Royal Mail UK tracking and missing-item help", href: "/gb/companies/royal-mail" },
