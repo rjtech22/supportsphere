@@ -70,6 +70,7 @@ function companyPageTitle(locale: Locale, company: string, country: string) {
   if (locale === "en" && company === "UPS") return "UPS Customer Service, Tracking & Claims (US)";
   if (locale === "en" && company === "State Bank of India") return "SBI CRCF Complaint & Customer Care India";
   if (locale === "en" && company === "IRCTC") return "IRCTC eQuery, Refund & TDR Support";
+  if (locale === "en" && company === "Dell" && country === "United States") return "Dell US Warranty Check & Repair Status";
   if (locale === "en" && company === "Dell India") return "Dell Warranty Check India & Repair Status";
   if (locale === "en" && company === "HP India") return "HP Warranty Check & Repair Support India";
   if (locale === "en" && company === "Lenovo India") return "Lenovo Warranty & Repair Status India";
@@ -88,14 +89,15 @@ function companyPageTitle(locale: Locale, company: string, country: string) {
 }
 
 const clickFocusedCompanyDescriptions: Record<string, string> = {
-  "us:lenovo": "Contact Lenovo US customer service through official links. Check your device warranty, track an existing repair, or get help with a Lenovo.com order.",
+  "us:lenovo": "Find official Lenovo US customer service for device problems, warranty checks, repair status, and help with a Lenovo.com order.",
   "us:amazon": "Find official Amazon US customer service links and practical help for orders, missing packages, returns, refunds and unresolved support cases.",
   "in:lg-india": "Check LG India warranty terms with your model, serial number and invoice. Use official LG links to book a repair or check your service request status.",
   "us:fedex": "Find official FedEx US customer service, tracking help and claims guidance for delayed, missing, damaged or delivered-but-not-received packages.",
   "gb:royal-mail": "Find official Royal Mail customer service, tracking and missing-parcel guidance, including the correct route for retail orders and claims.",
   "us:ups": "Find official UPS US customer service, tracking and claim links for missing, delayed or damaged packages, plus claim follow-up guidance.",
   "in:sbi": "Use SBI's official CRCF complaint form, check complaint-status options and find verified customer-care routes for transaction, card and digital-banking issues.",
-  "in:irctc": "Open the official IRCTC eQuery route and find practical help for ticket queries, cancellations, TDR filing and pending railway-ticket refunds.",
+  "in:irctc": "Submit or track an IRCTC eQuery through the official portal. Find the next step for ticket cancellation, TDR filing, or a pending refund.",
+  "us:dell": "Check Dell US warranty coverage with your Service Tag, track an existing repair or find the official route for help with a Dell device or order.",
   "in:dell": "Check Dell warranty coverage in India using your Service Tag. Find official Dell links to start an eligible repair or track an existing service request.",
   "in:hp": "Check an HP warranty in India, start an official repair and follow repair status using verified HP Support routes.",
   "in:lenovo": "Check Lenovo warranty and repair status in India using official warranty-lookup and repair-tracking links.",
@@ -291,6 +293,7 @@ async function Company({ locale, countryCode, slug }: { locale: Locale; countryC
   const isEnglishLgIndia = locale === "en" && countryCode === "in" && slug === "lg-india";
   const isEnglishIrctc = locale === "en" && countryCode === "in" && slug === "irctc";
   const isEnglishLenovoUs = locale === "en" && countryCode === "us" && slug === "lenovo" && company.verificationStatus === "Verified";
+  const isEnglishDellUs = locale === "en" && countryCode === "us" && slug === "dell" && company.verificationStatus === "Verified";
   const isEnglishDellIndia = locale === "en" && countryCode === "in" && slug === "dell" && company.verificationStatus === "Verified";
   const isEnglishSamsungIndia = locale === "en" && countryCode === "in" && slug === "samsung" && company.verificationStatus === "Verified";
   const isEnglishUpsUs = locale === "en" && countryCode === "us" && slug === "ups" && company.verificationStatus === "Verified";
@@ -322,12 +325,16 @@ async function Company({ locale, countryCode, slug }: { locale: Locale; countryC
     { source: "Samsung India Track My Repair", label: "Track your Samsung repair", hint: "Enter the Service Request Number and the phone number or email linked to your repair. Look for the reference in the confirmation SMS or on the repair receipt." },
     { source: "Samsung India Support", label: "Get help finding your repair reference", hint: "Contact Samsung through its India support page if you cannot find the reference or the tracker shows no result." },
     { source: "Find a Samsung service centre", label: "Find an authorised Samsung service centre", hint: "Use the official finder if you need to arrange service for your device." }
+  ] : isEnglishDellUs ? [
+    { source: "Dell US warranty check", label: "Check your Dell warranty coverage", hint: "Enter the Service Tag from your device to see its coverage and expiration." },
+    { source: "Dell US service request status", label: "Track an existing Dell repair", hint: "Look up your case with the service request number, Service Tag, or dispatch number." },
+    { source: "Dell US contact options", label: "Contact Dell about a device or order", hint: "Choose technical support for a device issue or order support for a purchase made directly from Dell." }
   ] : isEnglishDellIndia ? [
     { source: "Dell India warranty check", label: "Check Dell warranty with your Service Tag", hint: "Keep the device’s Service Tag ready to see coverage and the expiry date." },
     { source: "Create an in-warranty support request", label: "Start an eligible Dell repair request", hint: "Identify the device and have the symptom and any diagnostic error code ready." },
     { source: "Dell India service request status", label: "Track your Dell service request or repair", hint: "Use your existing service-request number, Service Tag, or dispatch number." }
   ] : isEnglishLenovoUs ? [
-    { source: "Lenovo Contact Us", label: "Contact Lenovo for device support", hint: "Enter your serial number or select your product to see the support options for your device." },
+    { source: "Lenovo Contact Us", label: "Get Lenovo technical support for your device", hint: "Enter your serial number or select your product to see the support options for your device." },
     { source: "Lenovo warranty lookup", label: "Check Lenovo warranty coverage", hint: "Use your device serial number to look up its warranty details." },
     { source: "Lenovo repair status", label: "Track an existing Lenovo repair", hint: "Have your repair ticket, serial number, or IMEI ready." },
     { source: "Lenovo US order support", label: "Get help with a Lenovo.com order", hint: "Use this route for a Lenovo.com purchase. Keep your order number handy." }
@@ -335,7 +342,9 @@ async function Company({ locale, countryCode, slug }: { locale: Locale; countryC
     { source: "LG India warranty terms", label: "Check warranty terms on LG India", hint: "Have your model, serial number and purchase invoice ready." },
     { source: "LG repair request and status", label: "Check your LG service request status", hint: "Keep your existing service request reference handy. To book a new repair, use the same portal and start by selecting your product and its symptom." }
   ] : isEnglishIrctc ? [
-    { source: "IRCTC eQuery submit and track", label: "Open the official IRCTC eQuery portal", hint: "Already submitted a query? Choose Check E-query Status and verify using your registered email address or mobile number." }
+    { source: "IRCTC eQuery submit and track", label: "Submit a ticket query or track an existing query", hint: "For a new query, keep your PNR and transaction ID handy. If you already submitted one, choose Check E-query Status and verify using your registered email address or mobile number." },
+    { source: "IRCTC refund and cancellation rules", label: "Check cancellation, refund and TDR rules", hint: "If a refund is pending, first check the booking, cancellation or TDR status in your signed-in IRCTC account." },
+    { source: "IRCTC Contact Us", label: "Get help if you cannot cancel a ticket or file TDR", hint: "Follow the current IRCTC instructions for problems completing either action online." }
   ] : [];
   const quickLinks = quickLinkItems.flatMap(({ source, label, hint }) => {
     const officialSource = company.sourceLinks.find((item) => item.label === source);
@@ -357,6 +366,8 @@ async function Company({ locale, countryCode, slug }: { locale: Locale; countryC
     ? { id: "ups-claim-status", title: "How to check your UPS claim status" }
     : isEnglishSamsungIndia
     ? { id: "samsung-india-quick-support", title: "Check your Samsung repair status" }
+    : isEnglishDellUs
+    ? { id: "dell-us-quick-support", title: "Check your Dell warranty or track a repair" }
     : isEnglishDellIndia
     ? { id: "dell-india-quick-support", title: "Check your Dell warranty or track a repair" }
     : isEnglishLenovoUs
