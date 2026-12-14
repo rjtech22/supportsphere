@@ -296,7 +296,11 @@ async function Company({ locale, countryCode, slug }: { locale: Locale; countryC
   const isEnglishUpsUs = locale === "en" && countryCode === "us" && slug === "ups" && company.verificationStatus === "Verified";
   const isEnglishRoyalMail = locale === "en" && countryCode === "gb" && slug === "royal-mail" && company.verificationStatus === "Verified";
   const isEnglishHpIndia = locale === "en" && countryCode === "in" && slug === "hp" && company.verificationStatus === "Verified";
-  const quickLinkItems = isEnglishHpIndia ? [
+  const isEnglishAdobeUs = locale === "en" && countryCode === "us" && slug === "adobe" && company.verificationStatus === "Verified";
+  const quickLinkItems = isEnglishAdobeUs ? [
+    { source: "Adobe Acrobat Desktop Help", label: "Get help with Adobe Acrobat or Reader", hint: "Find Adobe’s desktop instructions for installing or updating Acrobat and Reader, or troubleshooting PDF tasks." },
+    { source: "Contact Adobe Support", label: "Contact Adobe about an Acrobat plan or charge", hint: "Sign in with the Adobe account that owns the plan to find the available support options." }
+  ] : isEnglishHpIndia ? [
     { source: "HP India warranty check", label: "Check your HP warranty", hint: "Enter your HP laptop or printer serial number and choose the country or region where you bought it." },
     { source: "Dispute an HP warranty status", label: "Get help with an incorrect HP warranty status", hint: "Keep your purchase receipt handy and follow HP’s instructions for products in India." }
   ] : isEnglishRoyalMail ? [
@@ -326,7 +330,9 @@ async function Company({ locale, countryCode, slug }: { locale: Locale; countryC
     const officialSource = company.sourceLinks.find((item) => item.label === source);
     return officialSource ? [{ url: officialSource.url, label, hint }] : [];
   });
-  const quickLinksHeading = isEnglishHpIndia
+  const quickLinksHeading = isEnglishAdobeUs
+    ? { id: "adobe-acrobat-support", title: "Adobe Acrobat support" }
+    : isEnglishHpIndia
     ? { id: "hp-india-warranty-check", title: "How to check your HP warranty in India" }
     : isEnglishRoyalMail
     ? { id: "royal-mail-missing-parcel", title: "What to do if your Royal Mail parcel is missing" }
