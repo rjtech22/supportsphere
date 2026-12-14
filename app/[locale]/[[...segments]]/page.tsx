@@ -316,6 +316,7 @@ async function Company({ locale, countryCode, slug }: { locale: Locale; countryC
     { source: "Contact Adobe Support", label: "Contact Adobe about an Acrobat plan or charge", hint: "Sign in with the Adobe account that owns the plan to find the available support options." }
   ] : isEnglishHpIndia ? [
     { source: "HP India warranty check", label: "Check your HP warranty", hint: "Enter your HP laptop or printer serial number and choose the country or region where you bought it." },
+    { source: "HP India repair and repair status", label: "Check an existing HP repair or start a new one", hint: "For an existing repair, have your service order number ready. HP then asks for your email address or product serial number." },
     { source: "Dispute an HP warranty status", label: "Get help with an incorrect HP warranty status", hint: "Keep your purchase receipt handy and follow HP’s instructions for products in India." }
   ] : isEnglishRoyalMail ? [
     { source: "Royal Mail tracking", label: "Check your delivery on Royal Mail", hint: "Enter your tracking reference and open the latest delivery update." }
@@ -323,7 +324,7 @@ async function Company({ locale, countryCode, slug }: { locale: Locale; countryC
     { source: "File a UPS claim", label: "Open UPS Claims and select View Existing Claim", hint: "If you shipped the package, sign in to check progress and look for any requests for documents or photos." }
   ] : isEnglishSamsungIndia ? [
     { source: "Samsung India Track My Repair", label: "Track your Samsung repair", hint: "Enter the Service Request Number and the phone number or email linked to your repair. Look for the reference in the confirmation SMS or on the repair receipt." },
-    { source: "Samsung India Support", label: "Get help finding your repair reference", hint: "Contact Samsung through its India support page if you cannot find the reference or the tracker shows no result." },
+    { source: "Samsung India Support", label: "Get help with a missing reference or stalled repair", hint: "If you have a reference, first check that the phone or email matches the repair confirmation. If the tracker still shows no result or the repair has stalled, contact Samsung with the latest update and service receipt." },
     { source: "Find a Samsung service centre", label: "Find an authorised Samsung service centre", hint: "Use the official finder if you need to arrange service for your device." }
   ] : isEnglishDellUs ? [
     { source: "Dell US warranty check", label: "Check your Dell warranty coverage", hint: "Enter the Service Tag from your device to see its coverage and expiration." },
@@ -340,7 +341,8 @@ async function Company({ locale, countryCode, slug }: { locale: Locale; countryC
     { source: "Lenovo US order support", label: "Get help with a Lenovo.com order", hint: "Use this route for a Lenovo.com purchase. Keep your order number handy." }
   ] : isEnglishLgIndia ? [
     { source: "LG India warranty terms", label: "Check warranty terms on LG India", hint: "Have your model, serial number and purchase invoice ready." },
-    { source: "LG repair request and status", label: "Check your LG service request status", hint: "Keep your existing service request reference handy. To book a new repair, use the same portal and start by selecting your product and its symptom." }
+    { source: "LG repair request and status", label: "Book an LG repair or check your service request status", hint: "For a new repair, choose the product and describe the fault. For an existing request, have your service reference ready." },
+    { source: "LG India Contact Us", label: "Contact LG about a delayed repair or missing reference", hint: "Have your model, purchase invoice, and any repair confirmation or latest update ready so LG can identify the case." }
   ] : isEnglishIrctc ? [
     { source: "IRCTC eQuery submit and track", label: "Submit a ticket query or track an existing query", hint: "For a new query, keep your PNR and transaction ID handy. If you already submitted one, choose Check E-query Status and verify using your registered email address or mobile number." },
     { source: "IRCTC refund and cancellation rules", label: "Check cancellation, refund and TDR rules", hint: "If a refund is pending, first check the booking, cancellation or TDR status in your signed-in IRCTC account." },
@@ -359,7 +361,7 @@ async function Company({ locale, countryCode, slug }: { locale: Locale; countryC
     : isEnglishAdobeUs
     ? { id: "adobe-acrobat-support", title: "Adobe Acrobat support" }
     : isEnglishHpIndia
-    ? { id: "hp-india-warranty-check", title: "How to check your HP warranty in India" }
+    ? { id: "hp-india-warranty-check", title: "Check your HP warranty or repair status in India" }
     : isEnglishRoyalMail
     ? { id: "royal-mail-missing-parcel", title: "What to do if your Royal Mail parcel is missing" }
     : isEnglishUpsUs
