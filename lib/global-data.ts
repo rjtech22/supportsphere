@@ -90,7 +90,7 @@ const baseCompanies: GlobalCompany[] = [
     complaintSteps: ["Sign in to the account used for the order.", "Open the relevant order and select Help.", "Use the support option shown for that order.", "Keep screenshots and the case reference."],
     escalation: "Continue through the official order-linked support flow. Avoid social accounts or numbers that are not linked by Flipkart.",
     verifiedAt: "2026-10-29", verificationStatus: "Verified",
-    sourceLinks: [{ label: "Flipkart Help Centre", url: "https://www.flipkart.com/helpcentre" }],
+    sourceLinks: [{ label: "Flipkart Help Centre", url: "https://www.flipkart.com/helpcentre" }, { label: "Flipkart refund tracking guide", url: "https://stories.flipkart.com/initiated-a-refund-on-flipkart-heres-how-you-can-track-it" }],
     commonIssues: ["Refund not received", "Refund pending", "Return request", "Order not delivered", "Account access"],
     faqs: [{ question: "How do I contact Flipkart about an order?", answer: "Sign in to Flipkart Help Centre, open the affected order and use the support option displayed for that purchase." }, { question: "Where can I check a Flipkart refund or return?", answer: "Open the order in the signed-in account. Its order-help flow shows the available return, replacement or refund status." }, { question: "Does ResolveNexa publish a Flipkart phone number?", answer: "No verified general customer-care number is displayed here. Use the official order-linked Help Centre to avoid impersonation scams." }]
   },

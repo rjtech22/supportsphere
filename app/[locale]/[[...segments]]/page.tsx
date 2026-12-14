@@ -277,10 +277,30 @@ function companyPreparationItems(category: string) {
   return [...(categoryItems[category] || ["Order, account, booking or service reference", "Receipts, screenshots and relevant correspondence"]), ...common];
 }
 
-const indiaPaymentSupportActions: Record<string, {
+const indiaCompanySupportActions: Record<string, {
   heading: { id: string; title: string };
   links: { source: string; label: string; hint: string }[];
 }> = {
+  flipkart: {
+    heading: { id: "flipkart-refund-actions", title: "Check a Flipkart refund or follow up on a return" },
+    links: [
+      { source: "Flipkart Help Centre", label: "Open Help Centre for the affected Flipkart order", hint: "Sign in, select the purchase and check its return or refund status. If you need help, open Help on that order and include its latest update." },
+      { source: "Flipkart refund tracking guide", label: "Read Flipkart’s official refund tracking guide", hint: "Use My Orders for the status of your specific refund. Keep the return pickup confirmation or refund reference if one is shown." }
+    ]
+  },
+  amazon: {
+    heading: { id: "amazon-india-return-actions", title: "Review an Amazon India return or refund in Your Orders" },
+    links: [
+      { source: "Amazon India Your Orders", label: "Open Amazon India Your Orders", hint: "Sign in with the account used for the purchase and select the affected item. For a rejected return, check the reason and options shown. For a missing refund, check whether it was issued and which payment method is listed." }
+    ]
+  },
+  meesho: {
+    heading: { id: "meesho-return-actions", title: "Get help with a rejected Meesho return" },
+    links: [
+      { source: "Meesho official support guidance", label: "Find the order-specific Help Centre in the Meesho app", hint: "Open Account, select Help Centre and choose the affected order. Include the order ID, the reason shown for the rejection and any pickup confirmation when asking for a review." },
+      { source: "Meesho legal and policies", label: "Find Meesho’s published return and refund policy", hint: "Choose Returns, Refunds and Replacement Policy and compare it with the return options shown for your item." }
+    ]
+  },
   sbi: {
     heading: { id: "sbi-complaint-actions", title: "Raise an SBI complaint or check its status" },
     links: [
@@ -330,8 +350,8 @@ async function Company({ locale, countryCode, slug }: { locale: Locale; countryC
   const isEnglishSamsungUs = locale === "en" && countryCode === "us" && slug === "samsung" && company.verificationStatus === "Verified";
   const isEnglishAmazonUk = locale === "en" && countryCode === "gb" && slug === "amazon" && company.verificationStatus === "Verified";
   const isEnglishDhlUs = locale === "en" && countryCode === "us" && slug === "dhl-express" && company.verificationStatus === "Verified";
-  const paymentSupportActions = locale === "en" && countryCode === "in" && company.verificationStatus === "Verified" ? indiaPaymentSupportActions[slug] : undefined;
-  const quickLinkItems = paymentSupportActions?.links ?? (isEnglishDhlUs ? [
+  const indiaSupportActions = locale === "en" && countryCode === "in" && company.verificationStatus === "Verified" ? indiaCompanySupportActions[slug] : undefined;
+  const quickLinkItems = indiaSupportActions?.links ?? (isEnglishDhlUs ? [
     { source: "Contact DHL Express US", label: "Contact DHL Express US about a shipment", hint: "Find the official phone and WhatsApp options. Keep your waybill number and latest tracking update handy for a delivery issue." },
     { source: "DHL US division contact finder", label: "Find the DHL team handling your parcel", hint: "If you are unsure which DHL service is handling the shipment, enter the tracking number in DHL’s contact finder." }
   ] : isEnglishAmazonUk ? [
@@ -380,7 +400,7 @@ async function Company({ locale, countryCode, slug }: { locale: Locale; countryC
     const officialSource = company.sourceLinks.find((item) => item.label === source);
     return officialSource ? [{ url: officialSource.url, label, hint }] : [];
   });
-  const quickLinksHeading = paymentSupportActions?.heading ?? (isEnglishDhlUs
+  const quickLinksHeading = indiaSupportActions?.heading ?? (isEnglishDhlUs
     ? { id: "dhl-express-us-contact", title: "How to contact DHL Express in the US" }
     : isEnglishAmazonUk
     ? { id: "amazon-uk-order-help", title: "How to get help from Amazon UK" }
