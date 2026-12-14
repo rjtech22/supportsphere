@@ -297,7 +297,10 @@ async function Company({ locale, countryCode, slug }: { locale: Locale; countryC
   const isEnglishRoyalMail = locale === "en" && countryCode === "gb" && slug === "royal-mail" && company.verificationStatus === "Verified";
   const isEnglishHpIndia = locale === "en" && countryCode === "in" && slug === "hp" && company.verificationStatus === "Verified";
   const isEnglishAdobeUs = locale === "en" && countryCode === "us" && slug === "adobe" && company.verificationStatus === "Verified";
-  const quickLinkItems = isEnglishAdobeUs ? [
+  const isEnglishSamsungUs = locale === "en" && countryCode === "us" && slug === "samsung" && company.verificationStatus === "Verified";
+  const quickLinkItems = isEnglishSamsungUs ? [
+    { source: "Samsung repair service", label: "Request or track a Samsung repair", hint: "For a new repair, have the model and serial number or IMEI ready. Samsung shows available options, including mail-in when eligible. For an existing case, choose Check Repair Status and keep your service request number handy." }
+  ] : isEnglishAdobeUs ? [
     { source: "Adobe Acrobat Desktop Help", label: "Get help with Adobe Acrobat or Reader", hint: "Find Adobe’s desktop instructions for installing or updating Acrobat and Reader, or troubleshooting PDF tasks." },
     { source: "Contact Adobe Support", label: "Contact Adobe about an Acrobat plan or charge", hint: "Sign in with the Adobe account that owns the plan to find the available support options." }
   ] : isEnglishHpIndia ? [
@@ -330,7 +333,9 @@ async function Company({ locale, countryCode, slug }: { locale: Locale; countryC
     const officialSource = company.sourceLinks.find((item) => item.label === source);
     return officialSource ? [{ url: officialSource.url, label, hint }] : [];
   });
-  const quickLinksHeading = isEnglishAdobeUs
+  const quickLinksHeading = isEnglishSamsungUs
+    ? { id: "samsung-us-repair", title: "Samsung US repair requests and status" }
+    : isEnglishAdobeUs
     ? { id: "adobe-acrobat-support", title: "Adobe Acrobat support" }
     : isEnglishHpIndia
     ? { id: "hp-india-warranty-check", title: "How to check your HP warranty in India" }
