@@ -245,7 +245,7 @@ const categorySources = {
   ],
   indiaBanking: [
     { label: "RBI Complaint Management System", url: "https://cms.rbi.org.in/", note: "Official RBI portal for eligible complaints against covered regulated entities." },
-    { label: "RBI Ombudsman FAQs", url: "https://old.rbi.org.in/commonman/english/scripts/faqs.aspx?id=3407", note: "Official eligibility and filing guidance; check the current scheme before acting." }
+    { label: "RBI Ombudsman FAQs", url: "https://www.rbi.org.in/Scripts/FAQView.aspx?Id=153", note: "Official eligibility and filing guidance; check the current scheme before acting." }
   ],
   indiaTelecom: [
     { label: "TRAI grievance redressal mechanism", url: "https://trai.gov.in/consumer-info/telecom/grievance-redressal-mechanism", note: "Official provider complaint-centre and appellate guidance." },
@@ -288,7 +288,13 @@ export const countryCategoryDetails: Record<string, CountryCategoryDetail> = {
   "in:e-commerce": categoryDetail("Resolve an e-commerce order complaint in India", "Use the order-linked seller or marketplace support flow, save the complaint or ticket number, and keep payment, delivery and listing evidence.", "e-commerce", categoryGuideSlugs["e-commerce"], categorySources.indiaConsumer),
   "in:electronics": categoryDetail("Resolve electronics warranty or repair support in India", "Use the brand's official India support or authorised service-centre route and prepare the invoice, serial number and service history.", "electronics", categoryGuideSlugs.electronics, categorySources.indiaConsumer),
   "in:telecom": categoryDetail("Resolve a mobile or broadband complaint in India", "Raise the issue with the telecom provider's official complaint centre and retain the service-request or docket number before reviewing its appellate route.", "telecom", categoryGuideSlugs.telecom, categorySources.indiaTelecom),
-  "in:banking": categoryDetail("Bank complaint escalation in India", "Start with the bank's authenticated app, official website, branch or published grievance channel and record the transaction and complaint references. If the issue remains unresolved, follow the bank's published grievance levels with the original complaint reference before reviewing an eligible external route.", "banking", ["payment-failed-money-deducted", "duplicate-charge", "resolve-billing-dispute", "account-locked-support", "how-to-escalate-customer-complaint"], categorySources.indiaBanking),
+  "in:banking": {
+    ...categoryDetail("Bank complaint escalation in India", "Start with the bank’s authenticated app, official website, branch or published grievance channel. Keep the bank’s complaint acknowledgement before following up.", "banking", ["payment-failed-money-deducted", "duplicate-charge", "resolve-billing-dispute", "account-locked-support", "how-to-escalate-customer-complaint"], categorySources.indiaBanking),
+    sections: [
+      ...categoryWorkflows.banking,
+      { heading: "What to prepare before escalating an Indian bank complaint", body: "Keep the institution’s name, complaint number and date, the transaction reference, the latest written response and the outcome you are asking for. If you are considering RBI’s Complaint Management System, first check that the regulated entity and issue are covered and that you have met the scheme’s prior-complaint and filing requirements." }
+    ]
+  },
   "in:travel": categoryDetail("Resolve an India travel booking or cancellation problem", "Identify whether IRCTC, a carrier, accommodation provider or booking platform controls the transaction, then use its official India support route.", "travel", categoryGuideSlugs.travel, categorySources.indiaConsumer),
   "in:home-appliances": categoryDetail("Resolve appliance warranty or repair support in India", "Use the manufacturer's official India service route and keep the purchase invoice, installation details, model, serial number and service job sheets.", "home-appliances", categoryGuideSlugs["home-appliances"], categorySources.indiaConsumer),
   "in:courier-delivery": categoryDetail("Resolve a courier or parcel complaint in India", "Check the latest tracking scan and use the carrier's official India complaint route with the article or consignment number and proof of posting.", "courier-delivery", categoryGuideSlugs["courier-delivery"], categorySources.indiaConsumer),

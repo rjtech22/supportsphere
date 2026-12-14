@@ -304,6 +304,29 @@ const companySupportActions: Record<string, {
       { source: "Australia Post delivered but missing guidance", label: "Report a parcel marked delivered but missing", hint: "Check the location and any delivery photo before opening an enquiry. Keep the tracking number and the existing case reference if you already contacted Australia Post." }
     ]
   },
+  "in:lenovo": {
+    heading: { id: "lenovo-india-warranty-actions", title: "Check Lenovo India warranty or repair status" },
+    links: [
+      { source: "Lenovo India warranty lookup", label: "Check Lenovo India warranty coverage", hint: "Use the device serial number to identify your product and check the coverage shown." },
+      { source: "Lenovo India repair-status check", label: "Track an existing Lenovo India repair", hint: "Have the repair ticket, serial number or IMEI ready. If the tracker shows no result, keep your repair confirmation for Lenovo Support." }
+    ]
+  },
+  "in:apple": {
+    heading: { id: "apple-india-repair-actions", title: "Start an Apple India repair or check its status" },
+    links: [
+      { source: "Apple My Support", label: "Check your existing Apple repair in My Support", hint: "Sign in with the Apple Account you used to start the repair and check Recent Activity." },
+      { source: "Find an Apple Case or Repair ID", label: "Find your Apple Case ID or Repair ID", hint: "Check Recent Activity in My Support or look for the Repair ID in your confirmation email." },
+      { source: "Apple India service and repair", label: "Explore Apple India service and repair options", hint: "Choose the affected device to see the service options available for your product and location." }
+    ]
+  },
+  "in:paytm": {
+    heading: { id: "paytm-refund-actions", title: "Check a pending Paytm refund or follow up on a payment" },
+    links: [
+      { source: "Paytm Support", label: "Get help with the affected Paytm transaction", hint: "Open the transaction or order in Paytm and check whether a refund was requested or issued. Use the support option on that record with the transaction reference." },
+      { source: "Paytm failed or pending UPI payment help", label: "Check a failed or pending Paytm UPI payment", hint: "If the payment failed after a debit, check transaction history and your bank statement for a reversal. Use the transaction’s Help option if the debit is unresolved." },
+      { source: "Paytm grievance policy", label: "Follow up on an unresolved Paytm ticket", hint: "Use the route for your service in Paytm’s policy and include the original ticket reference." }
+    ]
+  },
   "in:jio": {
     heading: { id: "jio-complaint-actions", title: "Track a Jio complaint or report a service issue" },
     links: [
@@ -639,6 +662,11 @@ function Guide({ locale, slug }: { locale: Locale; slug: string }) {
     { label: "Write a professional complaint email", href: "/guides/how-to-write-professional-complaint-email" },
     { label: "Amazon US refund and order support", href: "/us/companies/amazon" },
     { label: "India banking complaint help", href: "/in/categories/banking" }
+  ] : slug === "payment-failed-money-deducted" ? [
+    { label: "PhonePe failed payment and ticket help", href: "/in/companies/phonepe#phonepe-payment-actions" },
+    { label: "Google Pay India transaction and dispute help", href: "/in/companies/google-pay#google-pay-payment-actions" },
+    { label: "Paytm failed payment and refund help", href: "/in/companies/paytm#paytm-refund-actions" },
+    { label: "Bank complaint escalation in India", href: "/in/categories/banking" }
   ] : slug === "how-to-request-a-refund" ? [
     { label: "Already approved or issued? Trace a missing refund", href: "/guides/refund-not-received" },
     { label: "Escalate an unresolved refund or return complaint", href: "/guides/how-to-escalate-customer-complaint" },
@@ -654,6 +682,8 @@ function Guide({ locale, slug }: { locale: Locale; slug: string }) {
     { label: "How to escalate a customer complaint", href: "/guides/how-to-escalate-customer-complaint" },
     { label: "Write a professional complaint email", href: "/guides/how-to-write-professional-complaint-email" },
     { label: "LG India warranty terms, repair booking and service status", href: "/in/companies/lg-india#lg-quick-support" },
+    { label: "Lenovo India warranty and repair status", href: "/in/companies/lenovo#lenovo-india-warranty-actions" },
+    { label: "Apple India repair status and support", href: "/in/companies/apple#apple-india-repair-actions" },
     { label: "Dell US warranty and repair support", href: "/us/companies/dell" },
     { label: "Apple US warranty and repair support", href: "/us/companies/apple" },
     { label: "HP US warranty and repair support", href: "/us/companies/hp" },
