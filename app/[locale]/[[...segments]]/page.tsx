@@ -277,45 +277,68 @@ function companyPreparationItems(category: string) {
   return [...(categoryItems[category] || ["Order, account, booking or service reference", "Receipts, screenshots and relevant correspondence"]), ...common];
 }
 
-const indiaCompanySupportActions: Record<string, {
+const companySupportActions: Record<string, {
   heading: { id: string; title: string };
   links: { source: string; label: string; hint: string }[];
 }> = {
-  flipkart: {
+  "us:usps": {
+    heading: { id: "usps-missing-mail-actions", title: "Find missing USPS mail or follow up on a delivery" },
+    links: [
+      { source: "USPS Missing Mail", label: "Check USPS tracking and Missing Mail search options", hint: "Start with the latest scan. If the item is still missing, use USPS’s search instructions and have the mailing date, tracking number and package description ready." },
+      { source: "USPS Email Us", label: "Contact USPS about a delivery problem", hint: "Choose the closest issue in USPS’s help form. If you already contacted USPS, keep the original case confirmation handy for follow-up." }
+    ]
+  },
+  "ca:canada-post": {
+    heading: { id: "canada-post-missing-parcel-actions", title: "Track a Canada Post parcel or report it missing" },
+    links: [
+      { source: "Canada Post tracking", label: "Check Canada Post tracking", hint: "Check the most recent scan and expected delivery date. If tracking says delivered, look for any delivery details or notice." },
+      { source: "Canada Post delivered but missing guidance", label: "Get help when Canada Post shows delivered", hint: "Check the delivery address and any safe location or notice first. If the parcel is still missing, follow the instructions for the shipment type." },
+      { source: "Canada Post Support", label: "Find service ticket help from Canada Post", hint: "Choose the support topic for your shipment. Save any service ticket number for follow-up." }
+    ]
+  },
+  "au:australia-post": {
+    heading: { id: "australia-post-parcel-actions", title: "Track an Australia Post parcel or report a delivery problem" },
+    links: [
+      { source: "Australia Post tracking", label: "Track a parcel with Australia Post", hint: "Use the tracking number to check the latest scan and estimated delivery date." },
+      { source: "Australia Post delayed parcel guidance", label: "Get help with a parcel running late", hint: "If you’re receiving the parcel, check with the sender first. Use the official enquiry route if the sender cannot help and the parcel meets Australia Post’s enquiry conditions." },
+      { source: "Australia Post delivered but missing guidance", label: "Report a parcel marked delivered but missing", hint: "Check the location and any delivery photo before opening an enquiry. Keep the tracking number and the existing case reference if you already contacted Australia Post." }
+    ]
+  },
+  "in:flipkart": {
     heading: { id: "flipkart-refund-actions", title: "Check a Flipkart refund or follow up on a return" },
     links: [
       { source: "Flipkart Help Centre", label: "Open Help Centre for the affected Flipkart order", hint: "Sign in, select the purchase and check its return or refund status. If you need help, open Help on that order and include its latest update." },
       { source: "Flipkart refund tracking guide", label: "Read Flipkart’s official refund tracking guide", hint: "Use My Orders for the status of your specific refund. Keep the return pickup confirmation or refund reference if one is shown." }
     ]
   },
-  amazon: {
+  "in:amazon": {
     heading: { id: "amazon-india-return-actions", title: "Review an Amazon India return or refund in Your Orders" },
     links: [
       { source: "Amazon India Your Orders", label: "Open Amazon India Your Orders", hint: "Sign in with the account used for the purchase and select the affected item. For a rejected return, check the reason and options shown. For a missing refund, check whether it was issued and which payment method is listed." }
     ]
   },
-  meesho: {
+  "in:meesho": {
     heading: { id: "meesho-return-actions", title: "Get help with a rejected Meesho return" },
     links: [
       { source: "Meesho official support guidance", label: "Find the order-specific Help Centre in the Meesho app", hint: "Open Account, select Help Centre and choose the affected order. Include the order ID, the reason shown for the rejection and any pickup confirmation when asking for a review." },
       { source: "Meesho legal and policies", label: "Find Meesho’s published return and refund policy", hint: "Choose Returns, Refunds and Replacement Policy and compare it with the return options shown for your item." }
     ]
   },
-  sbi: {
+  "in:sbi": {
     heading: { id: "sbi-complaint-actions", title: "Raise an SBI complaint or check its status" },
     links: [
       { source: "SBI Request and Complaint Portal with Contact Us", label: "Register an SBI transaction complaint", hint: "Use SBI’s official portal for a new complaint. Have the transaction reference, date and amount ready, then save your complaint number." },
       { source: "SBI Contact Centre", label: "Check an existing SBI complaint", hint: "Use the complaint number from your acknowledgement when contacting SBI for a status update." }
     ]
   },
-  phonepe: {
+  "in:phonepe": {
     heading: { id: "phonepe-payment-actions", title: "Get help with a failed or pending PhonePe payment" },
     links: [
       { source: "PhonePe Contact Us", label: "Get PhonePe help for a payment or refund", hint: "In the app, open History, select the payment and choose Contact PhonePe Support. If you cannot use the app, open the official contact options." },
       { source: "PhonePe grievance policy", label: "Follow up on an unresolved PhonePe ticket", hint: "Keep the original ticket ID and transaction reference. Use the next step that applies to your case in PhonePe’s grievance policy." }
     ]
   },
-  "google-pay": {
+  "in:google-pay": {
     heading: { id: "google-pay-payment-actions", title: "Check a Google Pay transaction or raise a dispute" },
     links: [
       { source: "Check your Google Pay transaction status", label: "Check the status of a Google Pay payment", hint: "Open the payment in transaction history. If it failed after a debit, match the amount and UPI transaction ID against your bank statement to check for a reversal." },
@@ -350,8 +373,8 @@ async function Company({ locale, countryCode, slug }: { locale: Locale; countryC
   const isEnglishSamsungUs = locale === "en" && countryCode === "us" && slug === "samsung" && company.verificationStatus === "Verified";
   const isEnglishAmazonUk = locale === "en" && countryCode === "gb" && slug === "amazon" && company.verificationStatus === "Verified";
   const isEnglishDhlUs = locale === "en" && countryCode === "us" && slug === "dhl-express" && company.verificationStatus === "Verified";
-  const indiaSupportActions = locale === "en" && countryCode === "in" && company.verificationStatus === "Verified" ? indiaCompanySupportActions[slug] : undefined;
-  const quickLinkItems = indiaSupportActions?.links ?? (isEnglishDhlUs ? [
+  const supportActions = locale === "en" && company.verificationStatus === "Verified" ? companySupportActions[`${countryCode}:${slug}`] : undefined;
+  const quickLinkItems = supportActions?.links ?? (isEnglishDhlUs ? [
     { source: "Contact DHL Express US", label: "Contact DHL Express US about a shipment", hint: "Find the official phone and WhatsApp options. Keep your waybill number and latest tracking update handy for a delivery issue." },
     { source: "DHL US division contact finder", label: "Find the DHL team handling your parcel", hint: "If you are unsure which DHL service is handling the shipment, enter the tracking number in DHL’s contact finder." }
   ] : isEnglishAmazonUk ? [
@@ -400,7 +423,7 @@ async function Company({ locale, countryCode, slug }: { locale: Locale; countryC
     const officialSource = company.sourceLinks.find((item) => item.label === source);
     return officialSource ? [{ url: officialSource.url, label, hint }] : [];
   });
-  const quickLinksHeading = indiaSupportActions?.heading ?? (isEnglishDhlUs
+  const quickLinksHeading = supportActions?.heading ?? (isEnglishDhlUs
     ? { id: "dhl-express-us-contact", title: "How to contact DHL Express in the US" }
     : isEnglishAmazonUk
     ? { id: "amazon-uk-order-help", title: "How to get help from Amazon UK" }

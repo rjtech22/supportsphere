@@ -67,7 +67,7 @@ const baseCompanies: GlobalCompany[] = [
     complaintSteps: ["Check the latest tracking status on USPS.com.", "Use the official online help form for the specific issue.", "Keep the tracking number and case confirmation.", "Escalate through the channel provided in the case response."],
     escalation: "Use the official USPS contact page to route delivery, technical, Postal Store or claims issues to the correct team.",
     verifiedAt: "2026-10-29", verificationStatus: "Verified",
-    sourceLinks: [{ label: "USPS Contact Us", url: "https://www.usps.com/help/contact-us.htm" }, { label: "USPS Email Us", url: "https://emailus.usps.com/s/" }],
+    sourceLinks: [{ label: "USPS Contact Us", url: "https://www.usps.com/help/contact-us.htm" }, { label: "USPS Email Us", url: "https://emailus.usps.com/s/" }, { label: "USPS Missing Mail", url: "https://www.usps.com/help/missing-mail.htm" }],
     commonIssues: ["Missing mail", "Tracking not updating", "Package delivery", "USPS.com account"],
     faqs: [{ question: "How do I report missing mail to USPS?", answer: "Start with USPS tracking and the official missing-mail or Email Us route that matches the item. Keep the tracking number and case confirmation." }, { question: "Which USPS number is listed for general customer care?", answer: "USPS lists 1-800-275-8777 on its official Contact Us page. Service-specific hours and routes are also listed there." }, { question: "How do I follow up on a USPS claim or complaint?", answer: "Use the original case or claim reference and the service-specific contact option shown on USPS Contact Us." }]
   },
@@ -161,7 +161,7 @@ const baseCompanies: GlobalCompany[] = [
     complaintSteps: ["Check tracking and current service alerts.", "Choose the official help topic matching the issue.", "Open a service ticket through the directed channel.", "Keep the closed service-ticket number if appealing to the ombudsman."],
     escalation: "Canada Post states that customer service should be contacted before an appeal to the ombudsman.",
     verifiedAt: "2026-10-29", verificationStatus: "Verified",
-    sourceLinks: [{ label: "Canada Post Support", url: "https://www.canadapost-postescanada.ca/cpc/en/support.page" }],
+    sourceLinks: [{ label: "Canada Post Support", url: "https://www.canadapost-postescanada.ca/cpc/en/support.page" }, { label: "Canada Post tracking", url: "https://www.canadapost-postescanada.ca/track-reperage/en" }, { label: "Canada Post delivered but missing guidance", url: "https://www.canadapost-postescanada.ca/cpc/en/support/kb/tracking/missing-package-showing-as-delivered.page" }],
     commonIssues: ["Package not arrived", "Delivered but missing", "Damaged parcel", "Mail delivery"],
     faqs: [{ question: "How do I open a Canada Post service ticket?", answer: "Start from Canada Post Support, choose the issue that matches the mail or parcel and follow the directed service-ticket route." }, { question: "What should I save after contacting Canada Post?", answer: "Keep the tracking number, submission details and service-ticket number, including the closed ticket if an ombudsman appeal becomes eligible." }, { question: "When can I appeal to the Canada Post ombudsman?", answer: "Canada Post states that customer service should be contacted first. Follow the official appeal eligibility and process after that route is completed." }]
   },
@@ -172,7 +172,7 @@ const baseCompanies: GlobalCompany[] = [
     complaintSteps: ["Choose the parcel or service topic on the official help page.", "Use the online enquiry form or official contact option.", "Keep the submission acknowledgement.", "Follow the complaints and feedback process if unresolved."],
     escalation: "Australia Post publishes online, phone, in-store and written complaint routes on its official complaints page.",
     verifiedAt: "2026-10-29", verificationStatus: "Verified",
-    sourceLinks: [{ label: "Australia Post Help", url: "https://auspost.com.au/help/" }, { label: "Complaints and feedback", url: "https://auspost.com.au/about-us/corporate-information/complaints-and-feedback" }],
+    sourceLinks: [{ label: "Australia Post Help", url: "https://auspost.com.au/help/" }, { label: "Complaints and feedback", url: "https://auspost.com.au/about-us/corporate-information/complaints-and-feedback" }, { label: "Australia Post tracking", url: "https://auspost.com.au/mypost/track/" }, { label: "Australia Post delayed parcel guidance", url: "https://auspost.com.au/help/parcel-tracking/taking-longer-than-expected" }, { label: "Australia Post delivered but missing guidance", url: "https://auspost.com.au/help/delivered-parcel/parcel-not-received" }],
     commonIssues: ["Parcel delayed", "Delivered parcel issue", "Tracking", "Complaint or feedback"],
     faqs: [{ question: "How do I contact Australia Post about a parcel?", answer: "Choose the parcel or service topic in Australia Post Help and use the online enquiry or official contact option shown." }, { question: "Which Australia Post phone number is verified here?", answer: "Australia Post's official help information lists 13 76 78. Check the official page for current hours and service routing." }, { question: "How do I escalate an Australia Post complaint?", answer: "Use the official complaints and feedback process with the tracking details and prior submission acknowledgement." }]
   },
