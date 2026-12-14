@@ -205,7 +205,7 @@ export const priorityCompanies: GlobalCompany[] = [
     complaintSteps: ["Use 121 for general Airtel assistance or 198 for a service complaint.", "For an Airtel broadband complaint, select the broadband service and describe the outage, speed, billing or connection issue.", "Keep the service-request or complaint reference.", "Use Airtel's official appellate route if the complaint remains unresolved."],
     escalation: "Airtel publishes complaint and appellate routes on its official contact information. Escalate with the original complaint number, service details and requested resolution.",
     verifiedAt, verificationStatus: "Verified",
-    sourceLinks: [{ label: "Airtel Contact Us", url: "https://www.airtel.in/contact-us/" }],
+    sourceLinks: [{ label: "Airtel Contact Us", url: "https://www.airtel.in/contact-us/" }, { label: "Airtel request status", url: "https://www.airtel.in/search-request" }],
     commonIssues: ["Mobile network issue", "Recharge failed", "Broadband complaint", "Broadband outage", "Billing dispute", "SIM support"],
     faqs: [{ question: "What are Airtel's official short codes?", answer: "Airtel publishes 121 for general assistance and 198 as the toll-free complaint number." }, { question: "How do I escalate an Airtel complaint?", answer: "Keep the complaint reference and use the appellate route listed on Airtel's official Contact Us page." }, { question: "What should I keep ready for broadband support?", answer: "Keep the registered mobile number, account or service ID, outage details and prior complaint reference." }]
   },

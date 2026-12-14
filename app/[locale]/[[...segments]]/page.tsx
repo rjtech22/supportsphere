@@ -304,6 +304,28 @@ const companySupportActions: Record<string, {
       { source: "Australia Post delivered but missing guidance", label: "Report a parcel marked delivered but missing", hint: "Check the location and any delivery photo before opening an enquiry. Keep the tracking number and the existing case reference if you already contacted Australia Post." }
     ]
   },
+  "in:jio": {
+    heading: { id: "jio-complaint-actions", title: "Track a Jio complaint or report a service issue" },
+    links: [
+      { source: "Jio complaint status instructions", label: "Check your Jio complaint status in MyJio", hint: "Open JioCare in MyJio, then select Track Service Request. Keep the original service request or complaint number for follow-up." },
+      { source: "JioFiber internet complaint help", label: "Raise a JioFiber internet complaint", hint: "Select your home service in MyJio and run diagnostics in JioCare. If the issue persists, follow the service request option when it appears." },
+      { source: "Contact JioCare", label: "Find official JioCare contact options", hint: "Choose mobile or JioHome so you reach support for the affected service." }
+    ]
+  },
+  "in:airtel": {
+    heading: { id: "airtel-broadband-actions", title: "Raise an Airtel broadband complaint or track an existing request" },
+    links: [
+      { source: "Airtel Contact Us", label: "Report an Airtel broadband issue", hint: "Open the Broadband section or use Help and Support in the Airtel app. Have your service ID and the outage start time or billing details ready." },
+      { source: "Airtel request status", label: "Track an existing Airtel service request", hint: "Select the service type and enter the reference number and the mobile, landline or DSL number Airtel asks for." }
+    ]
+  },
+  "in:india-post": {
+    heading: { id: "india-post-tracking-actions", title: "Check India Post tracking or follow up on a delivery complaint" },
+    links: [
+      { source: "India Post tracking and customer services", label: "Find India Post Track and Trace", hint: "Open Track and Trace your Articles and use the consignment number shown on the booking receipt or dispatch notice. Keep the latest scan and date for follow-up." },
+      { source: "Complaint guidelines", label: "Register or follow up on an India Post complaint", hint: "Use the official route in the complaint guidelines for a delayed or missing article. Save the acknowledgement number to check an existing complaint." }
+    ]
+  },
   "in:flipkart": {
     heading: { id: "flipkart-refund-actions", title: "Check a Flipkart refund or follow up on a return" },
     links: [
@@ -448,7 +470,7 @@ async function Company({ locale, countryCode, slug }: { locale: Locale; countryC
     : isEnglishIrctc
     ? { id: "irctc-quick-support", title: "Submit a ticket query or check IRCTC eQuery status" }
     : { id: "lg-quick-support", title: "Official LG India warranty and repair links" });
-  const hasPostalDeliveryHelp = locale === "en" && ["us:usps", "ca:canada-post", "au:australia-post"].includes(`${countryCode}:${slug}`);
+  const hasPostalDeliveryHelp = locale === "en" && ["us:usps", "ca:canada-post", "au:australia-post", "in:india-post"].includes(`${countryCode}:${slug}`);
   const relatedGuideSlugs = [
     ...(locale === "en" && countryCode === "in" && company.category === "e-commerce" && ["amazon", "flipkart", "meesho"].includes(slug) ? ["how-to-request-a-refund"] : []),
     ...(company.refundCancellation ? ["refund-not-received"] : []),
@@ -609,7 +631,8 @@ function Guide({ locale, slug }: { locale: Locale; slug: string }) {
   const postalSupportLinks = [
     { label: "United States — USPS tracking and Missing Mail help", href: "/us/companies/usps#usps-missing-mail-actions" },
     { label: "Canada — Canada Post tracking and missing-package help", href: "/ca/companies/canada-post#canada-post-missing-parcel-actions" },
-    { label: "Australia — Australia Post tracking and parcel enquiries", href: "/au/companies/australia-post#australia-post-parcel-actions" }
+    { label: "Australia — Australia Post tracking and parcel enquiries", href: "/au/companies/australia-post#australia-post-parcel-actions" },
+    { label: "India — India Post tracking and complaint help", href: "/in/companies/india-post#india-post-tracking-actions" }
   ];
   const contextualLinks = locale !== "en" ? [] : slug === "refund-not-received" ? [
     { label: "How to request a refund", href: "/guides/how-to-request-a-refund" },
