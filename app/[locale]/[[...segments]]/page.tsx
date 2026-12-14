@@ -314,7 +314,7 @@ async function Company({ locale, countryCode, slug }: { locale: Locale; countryC
     { source: "Lenovo US order support", label: "Get help with a Lenovo.com order", hint: "Use this route for a Lenovo.com purchase. Keep your order number handy." }
   ] : isEnglishLgIndia ? [
     { source: "LG India warranty terms", label: "Check warranty terms on LG India", hint: "Have your model, serial number and purchase invoice ready." },
-    { source: "LG repair request and status", label: "Book a repair or track a service request on LG India", hint: "Use your existing service-request reference for a status check." }
+    { source: "LG repair request and status", label: "Check your LG service request status", hint: "Keep your existing service request reference handy. To book a new repair, use the same portal and start by selecting your product and its symptom." }
   ] : isEnglishIrctc ? [
     { source: "IRCTC eQuery submit and track", label: "Open the official IRCTC eQuery portal", hint: "Already submitted a query? Choose Check E-query Status and verify using your registered email address or mobile number." }
   ] : [];
