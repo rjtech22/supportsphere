@@ -71,17 +71,17 @@ export const priorityCompanies: GlobalCompany[] = [
     slug: "myntra", name: "Myntra", country: "in", category: "e-commerce", logoText: "MY",
     aliases: ["Myntra customer care", "Myntra return", "Myntra refund"], regions: ["India"], supportTypes: ["orders", "returns", "refunds", "delivery", "grievance"],
     summary: "Official Myntra help for orders, delivery tracking, cancellation, returns, refunds, account questions and grievance redressal.",
-    officialWebsite: "https://www.myntra.com/", supportWebsite: "https://www.myntra.com/help", helpCenter: "https://www.myntra.com/help",
+    officialWebsite: "https://www.myntra.com/", supportWebsite: "https://www.myntra.com/contactus", helpCenter: "https://www.myntra.com/contactus",
     refundCancellation: "Sign in and select the order to see its cancellation, return and refund options under Myntra's current item-specific policy.",
     replacement: "Exchange availability is displayed for eligible products inside the order details and official return flow.",
     deliveryTracking: "Use Track Orders in the signed-in account for status and delivery support.",
     billingPayment: "Select the order or transaction in Myntra Help for payment and refund assistance.",
     complaintSteps: ["Sign in to the Myntra account used for the purchase.", "Open the relevant order in Help or Track Orders.", "Choose the issue-specific cancellation, return, refund or contact route.", "Use the official grievance-redressal information if regular support remains unresolved."],
-    escalation: "Follow Myntra's official grievance-redressal route with the order ID, previous case reference, evidence and requested resolution. No unverified phone number is displayed here.",
+    escalation: "If Myntra customer support has not resolved the issue, open Myntra’s grievance-redressal instructions and include the support ticket ID from your first contact. Keep the order ID, relevant evidence and requested resolution handy.",
     verifiedAt, verificationStatus: "Verified",
-    sourceLinks: [{ label: "Myntra Help", url: "https://www.myntra.com/help" }],
+    sourceLinks: [{ label: "Myntra Help Center", url: "https://www.myntra.com/contactus" }, { label: "Myntra grievance redressal", url: "https://www.myntra.com/grievanceredressal" }],
     commonIssues: ["Delivery delay", "Return request", "Refund pending", "Cancellation", "Account access"],
-    faqs: [{ question: "Where do I contact Myntra support?", answer: "Sign in at Myntra Help and select the affected order so the correct support options are displayed." }, { question: "How do I track a Myntra order?", answer: "Use Track Orders in the signed-in account for the latest status and order-specific help." }, { question: "How do I escalate a Myntra complaint?", answer: "Use the grievance-redressal information linked from Myntra Help and include the prior case and order details." }]
+    faqs: [{ question: "Where do I contact Myntra support?", answer: "Sign in at Myntra Help and select the affected order so the correct support options are displayed." }, { question: "How do I track a Myntra order?", answer: "Use Track Orders in the signed-in account for the latest status and order-specific help." }, { question: "How do I escalate a Myntra complaint?", answer: "If customer support has not resolved your complaint, use the official Myntra grievance-redressal link and provide the support ticket ID, order details and the outcome you are asking for." }]
   },
   {
     slug: "ajio", name: "AJIO", country: "in", category: "e-commerce", logoText: "AJ",
