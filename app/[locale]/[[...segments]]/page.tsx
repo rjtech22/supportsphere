@@ -298,7 +298,11 @@ async function Company({ locale, countryCode, slug }: { locale: Locale; countryC
   const isEnglishHpIndia = locale === "en" && countryCode === "in" && slug === "hp" && company.verificationStatus === "Verified";
   const isEnglishAdobeUs = locale === "en" && countryCode === "us" && slug === "adobe" && company.verificationStatus === "Verified";
   const isEnglishSamsungUs = locale === "en" && countryCode === "us" && slug === "samsung" && company.verificationStatus === "Verified";
-  const quickLinkItems = isEnglishSamsungUs ? [
+  const isEnglishAmazonUk = locale === "en" && countryCode === "gb" && slug === "amazon" && company.verificationStatus === "Verified";
+  const quickLinkItems = isEnglishAmazonUk ? [
+    { source: "Amazon UK Your Orders", label: "Get help with an Amazon UK order", hint: "Sign in to the account you used to buy the item. Select the order to track delivery, start an eligible return or get help with a Marketplace purchase." },
+    { source: "Amazon UK support options", label: "Find Amazon UK customer service options", hint: "Use Amazon’s help page for account issues or to find the available contact options when order self-service does not resolve the problem." }
+  ] : isEnglishSamsungUs ? [
     { source: "Samsung repair service", label: "Request or track a Samsung repair", hint: "For a new repair, have the model and serial number or IMEI ready. Samsung shows available options, including mail-in when eligible. For an existing case, choose Check Repair Status and keep your service request number handy." }
   ] : isEnglishAdobeUs ? [
     { source: "Adobe Acrobat Desktop Help", label: "Get help with Adobe Acrobat or Reader", hint: "Find Adobe’s desktop instructions for installing or updating Acrobat and Reader, or troubleshooting PDF tasks." },
@@ -333,7 +337,9 @@ async function Company({ locale, countryCode, slug }: { locale: Locale; countryC
     const officialSource = company.sourceLinks.find((item) => item.label === source);
     return officialSource ? [{ url: officialSource.url, label, hint }] : [];
   });
-  const quickLinksHeading = isEnglishSamsungUs
+  const quickLinksHeading = isEnglishAmazonUk
+    ? { id: "amazon-uk-order-help", title: "How to get help from Amazon UK" }
+    : isEnglishSamsungUs
     ? { id: "samsung-us-repair", title: "Samsung US repair requests and status" }
     : isEnglishAdobeUs
     ? { id: "adobe-acrobat-support", title: "Adobe Acrobat support" }
