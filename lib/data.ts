@@ -403,17 +403,18 @@ export const guides: Guide[] = [
     faqs: [["How long should a refund take?", "There is no universal period. Use the timeline shown by the merchant and payment provider for that transaction."], ["What if the merchant says the refund is complete?", "Ask for the official refund or trace reference, then contact the original payment provider through its verified channel."], ["Is a refund request the same as a processed refund?", "No. Requested, approved and processed are different stages. Confirm the exact status and save the date and reference displayed by the merchant."], ["Should I share my full card number to trace a refund?", "No. Use an authenticated bank or payment-provider channel and provide only the transaction or refund reference it requests."]]
   },
   {
-    slug: "package-delivered-not-received", title: "Package Says Delivered but Not Received", category: "delivery", readTime: "7 min", updatedAt: "2026-10-30",
+    slug: "package-delivered-not-received", title: "Package Says Delivered but Not Received", category: "delivery", readTime: "7 min", updatedAt: "2026-12-14",
     description: "Check delivery evidence, safe locations and household receipt before opening a missing-package case with the seller or carrier.",
     keywords: ["package says delivered but not received", "delivered package missing", "missing package support", "order not received"],
     sections: [
       { heading: "Review the official tracking record", body: "Check the delivery time, location note, photo or signature in the seller or carrier's official tracking page." },
       { heading: "Check likely receipt locations", body: "Check approved safe places, reception, parcel lockers and household members without publishing your address or access details." },
+      { heading: "What if the delivery photo or location looks wrong?", body: "Save the delivery record while it is still visible. Compare the order address, delivery note and any photo you can access on the official tracking page. If the photo shows a different door or the note names a place you cannot access, describe the mismatch when you report the parcel. Share the photo or address details only through the official support case." },
       { heading: "Contact the responsible party", body: "For a retail order, start with the seller's order-support flow unless its policy directs you to the carrier. A sender may need to open the carrier claim." },
       { heading: "Document the missing-package report", body: "Provide the order and tracking references, promised and recorded delivery times, and the resolution requested. Keep the case number." }
     ],
     example: "Example: Tracking T-123 shows delivered at 14:20, but the parcel is not at the approved location and no household member received it. Please open a delivery investigation.",
-    faqs: [["Should I contact the seller or carrier first?", "For a retail purchase, the seller is often the best first contact unless the official order page says otherwise."], ["Should I post my delivery address publicly?", "No. Share address details only inside the verified official support process when required."]]
+    faqs: [["Should I contact the seller or carrier first?", "For a retail purchase, the seller is often the best first contact unless the official order page says otherwise."], ["Should I post my delivery address publicly?", "No. Share address details only inside the verified official support process when required."], ["What if there is no delivery photo or signature?", "Save the tracking status and delivery time you can see. Tell support where you checked and ask it to confirm the recorded delivery location or proof of delivery."]]
   },
   {
     slug: "tracking-number-not-working", title: "Tracking Number Not Working? What to Check", category: "delivery", readTime: "7 min", updatedAt: "2026-11-15",

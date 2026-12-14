@@ -448,10 +448,11 @@ async function Company({ locale, countryCode, slug }: { locale: Locale; countryC
     : isEnglishIrctc
     ? { id: "irctc-quick-support", title: "Submit a ticket query or check IRCTC eQuery status" }
     : { id: "lg-quick-support", title: "Official LG India warranty and repair links" });
+  const hasPostalDeliveryHelp = locale === "en" && ["us:usps", "ca:canada-post", "au:australia-post"].includes(`${countryCode}:${slug}`);
   const relatedGuideSlugs = [
     ...(locale === "en" && countryCode === "in" && company.category === "e-commerce" && ["amazon", "flipkart", "meesho"].includes(slug) ? ["how-to-request-a-refund"] : []),
     ...(company.refundCancellation ? ["refund-not-received"] : []),
-    ...(company.deliveryTracking ? ["package-delivered-not-received", "tracking-number-not-working"] : []),
+    ...(company.deliveryTracking || hasPostalDeliveryHelp ? ["package-delivered-not-received", "tracking-number-not-working"] : []),
     ...(company.billingPayment ? ["payment-failed-money-deducted"] : []),
     ...(company.warranty || company.replacement ? ["request-warranty-replacement"] : []),
     "customer-support-not-responding"
@@ -605,6 +606,11 @@ function Guide({ locale, slug }: { locale: Locale; slug: string }) {
   const relatedLabels = ({ en: { guides: "Related support guides", companies: "Related verified company pages", note: "Choose the correct country page before using contact information.", directory: "Official support directories", example: "Example wording" }, ta: { guides: "தொடர்புடைய ஆதரவு வழிகாட்டிகள்", companies: "தொடர்புடைய சரிபார்க்கப்பட்ட நிறுவனப் பக்கங்கள்", note: "தொடர்பு தகவலைப் பயன்படுத்தும் முன் சரியான நாட்டுப் பக்கத்தைத் தேர்ந்தெடுக்கவும்.", directory: "அதிகாரப்பூர்வ ஆதரவு அடைவுகள்", example: "எடுத்துக்காட்டு வாசகம்" }, hi: { guides: "संबंधित सहायता मार्गदर्शिकाएँ", companies: "संबंधित सत्यापित कंपनी पेज", note: "संपर्क जानकारी उपयोग करने से पहले सही देश पेज चुनें।", directory: "आधिकारिक सहायता निर्देशिकाएँ", example: "उदाहरण शब्दावली" }, fr: { guides: "Guides d’assistance associés", companies: "Pages d’entreprises vérifiées associées", note: "Choisissez le bon pays avant d’utiliser les coordonnées.", directory: "Répertoires d’assistance officiels", example: "Formulation d’exemple" } } as const)[locale];
   const localizedFaq: [string, string][] = [[d.company.complaintTitle, d.company.complaintSteps.join(" ")], [d.company.escalationTitle, d.company.escalationText]];
   const faq = locale === "en" ? original.faqs : localizedFaq;
+  const postalSupportLinks = [
+    { label: "United States — USPS tracking and Missing Mail help", href: "/us/companies/usps#usps-missing-mail-actions" },
+    { label: "Canada — Canada Post tracking and missing-package help", href: "/ca/companies/canada-post#canada-post-missing-parcel-actions" },
+    { label: "Australia — Australia Post tracking and parcel enquiries", href: "/au/companies/australia-post#australia-post-parcel-actions" }
+  ];
   const contextualLinks = locale !== "en" ? [] : slug === "refund-not-received" ? [
     { label: "How to request a refund", href: "/guides/how-to-request-a-refund" },
     { label: "Write a professional complaint email", href: "/guides/how-to-write-professional-complaint-email" },
@@ -635,12 +641,16 @@ function Guide({ locale, slug }: { locale: Locale; slug: string }) {
     { label: "How to request a refund", href: "/guides/how-to-request-a-refund" },
     { label: "How to request a warranty replacement", href: "/guides/request-warranty-replacement" }
   ] : slug === "package-delivered-not-received" ? [
-    { label: "FedEx US help for a package marked delivered but missing", href: "/us/companies/fedex#delivery-tracking" }
+    ...postalSupportLinks,
+    { label: "FedEx US help for a package marked delivered but missing", href: "/us/companies/fedex#delivery-tracking" },
+    { label: "Tracking still pending or invalid? Check the tracking number first", href: "/guides/tracking-number-not-working" }
   ] : slug === "tracking-number-not-working" ? [
     { label: "UPS US tracking and claim support", href: "/us/companies/ups" },
     { label: "Royal Mail UK tracking and missing-item help", href: "/gb/companies/royal-mail" },
     { label: "FedEx US tracking and delivery support", href: "/us/companies/fedex" },
-    { label: "DHL Express US tracking support", href: "/us/companies/dhl-express" }
+    { label: "DHL Express US tracking support", href: "/us/companies/dhl-express" },
+    ...postalSupportLinks,
+    { label: "Tracking says delivered? Check the delivery record", href: "/guides/package-delivered-not-received" }
   ] : [];
   const articleLd = { "@context": "https://schema.org", "@type": "Article", headline: guide.title, description: guide.description, dateModified: original.updatedAt, inLanguage: d.htmlLang, mainEntityOfPage: `${siteConfig.url}${localePath(locale, `/guides/${slug}`)}` };
   const faqLd = { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faq.map(([question, answer]) => ({ "@type": "Question", name: question, acceptedAnswer: { "@type": "Answer", text: answer } })) };
