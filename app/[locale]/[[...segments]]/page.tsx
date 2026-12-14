@@ -277,6 +277,33 @@ function companyPreparationItems(category: string) {
   return [...(categoryItems[category] || ["Order, account, booking or service reference", "Receipts, screenshots and relevant correspondence"]), ...common];
 }
 
+const indiaPaymentSupportActions: Record<string, {
+  heading: { id: string; title: string };
+  links: { source: string; label: string; hint: string }[];
+}> = {
+  sbi: {
+    heading: { id: "sbi-complaint-actions", title: "Raise an SBI complaint or check its status" },
+    links: [
+      { source: "SBI Request and Complaint Portal with Contact Us", label: "Register an SBI transaction complaint", hint: "Use SBI’s official portal for a new complaint. Have the transaction reference, date and amount ready, then save your complaint number." },
+      { source: "SBI Contact Centre", label: "Check an existing SBI complaint", hint: "Use the complaint number from your acknowledgement when contacting SBI for a status update." }
+    ]
+  },
+  phonepe: {
+    heading: { id: "phonepe-payment-actions", title: "Get help with a failed or pending PhonePe payment" },
+    links: [
+      { source: "PhonePe Contact Us", label: "Get PhonePe help for a payment or refund", hint: "In the app, open History, select the payment and choose Contact PhonePe Support. If you cannot use the app, open the official contact options." },
+      { source: "PhonePe grievance policy", label: "Follow up on an unresolved PhonePe ticket", hint: "Keep the original ticket ID and transaction reference. Use the next step that applies to your case in PhonePe’s grievance policy." }
+    ]
+  },
+  "google-pay": {
+    heading: { id: "google-pay-payment-actions", title: "Check a Google Pay transaction or raise a dispute" },
+    links: [
+      { source: "Check your Google Pay transaction status", label: "Check the status of a Google Pay payment", hint: "Open the payment in transaction history. If it failed after a debit, match the amount and UPI transaction ID against your bank statement to check for a reversal." },
+      { source: "Raise a dispute in Google Pay", label: "Report an unresolved Google Pay transaction", hint: "Select the affected payment and use Having issues? when it appears. Save the support ticket and UPI transaction ID." },
+      { source: "Contact Google Pay India", label: "Contact Google Pay India support", hint: "Use the official support options if you cannot raise the issue from the payment screen." }
+    ]
+  }
+};
 async function Company({ locale, countryCode, slug }: { locale: Locale; countryCode: string; slug: string }) {
   const d = getDictionary(locale);
   const allCompanies = await getPublishedCompanies();
@@ -303,7 +330,8 @@ async function Company({ locale, countryCode, slug }: { locale: Locale; countryC
   const isEnglishSamsungUs = locale === "en" && countryCode === "us" && slug === "samsung" && company.verificationStatus === "Verified";
   const isEnglishAmazonUk = locale === "en" && countryCode === "gb" && slug === "amazon" && company.verificationStatus === "Verified";
   const isEnglishDhlUs = locale === "en" && countryCode === "us" && slug === "dhl-express" && company.verificationStatus === "Verified";
-  const quickLinkItems = isEnglishDhlUs ? [
+  const paymentSupportActions = locale === "en" && countryCode === "in" && company.verificationStatus === "Verified" ? indiaPaymentSupportActions[slug] : undefined;
+  const quickLinkItems = paymentSupportActions?.links ?? (isEnglishDhlUs ? [
     { source: "Contact DHL Express US", label: "Contact DHL Express US about a shipment", hint: "Find the official phone and WhatsApp options. Keep your waybill number and latest tracking update handy for a delivery issue." },
     { source: "DHL US division contact finder", label: "Find the DHL team handling your parcel", hint: "If you are unsure which DHL service is handling the shipment, enter the tracking number in DHL’s contact finder." }
   ] : isEnglishAmazonUk ? [
@@ -347,12 +375,12 @@ async function Company({ locale, countryCode, slug }: { locale: Locale; countryC
     { source: "IRCTC eQuery submit and track", label: "Submit a ticket query or track an existing query", hint: "For a new query, keep your PNR and transaction ID handy. If you already submitted one, choose Check E-query Status and verify using your registered email address or mobile number." },
     { source: "IRCTC refund and cancellation rules", label: "Check cancellation, refund and TDR rules", hint: "If a refund is pending, first check the booking, cancellation or TDR status in your signed-in IRCTC account." },
     { source: "IRCTC Contact Us", label: "Get help if you cannot cancel a ticket or file TDR", hint: "Follow the current IRCTC instructions for problems completing either action online." }
-  ] : [];
+  ] : []);
   const quickLinks = quickLinkItems.flatMap(({ source, label, hint }) => {
     const officialSource = company.sourceLinks.find((item) => item.label === source);
     return officialSource ? [{ url: officialSource.url, label, hint }] : [];
   });
-  const quickLinksHeading = isEnglishDhlUs
+  const quickLinksHeading = paymentSupportActions?.heading ?? (isEnglishDhlUs
     ? { id: "dhl-express-us-contact", title: "How to contact DHL Express in the US" }
     : isEnglishAmazonUk
     ? { id: "amazon-uk-order-help", title: "How to get help from Amazon UK" }
@@ -376,7 +404,7 @@ async function Company({ locale, countryCode, slug }: { locale: Locale; countryC
     ? { id: "lenovo-us-quick-support", title: "Choose the right Lenovo support option" }
     : isEnglishIrctc
     ? { id: "irctc-quick-support", title: "Submit a ticket query or check IRCTC eQuery status" }
-    : { id: "lg-quick-support", title: "Official LG India warranty and repair links" };
+    : { id: "lg-quick-support", title: "Official LG India warranty and repair links" });
   const relatedGuideSlugs = [
     ...(company.refundCancellation ? ["refund-not-received"] : []),
     ...(company.deliveryTracking ? ["package-delivered-not-received", "tracking-number-not-working"] : []),
