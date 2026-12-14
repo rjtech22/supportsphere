@@ -299,7 +299,11 @@ async function Company({ locale, countryCode, slug }: { locale: Locale; countryC
   const isEnglishAdobeUs = locale === "en" && countryCode === "us" && slug === "adobe" && company.verificationStatus === "Verified";
   const isEnglishSamsungUs = locale === "en" && countryCode === "us" && slug === "samsung" && company.verificationStatus === "Verified";
   const isEnglishAmazonUk = locale === "en" && countryCode === "gb" && slug === "amazon" && company.verificationStatus === "Verified";
-  const quickLinkItems = isEnglishAmazonUk ? [
+  const isEnglishDhlUs = locale === "en" && countryCode === "us" && slug === "dhl-express" && company.verificationStatus === "Verified";
+  const quickLinkItems = isEnglishDhlUs ? [
+    { source: "Contact DHL Express US", label: "Contact DHL Express US about a shipment", hint: "Find the official phone and WhatsApp options. Keep your waybill number and latest tracking update handy for a delivery issue." },
+    { source: "DHL US division contact finder", label: "Find the DHL team handling your parcel", hint: "If you are unsure which DHL service is handling the shipment, enter the tracking number in DHL’s contact finder." }
+  ] : isEnglishAmazonUk ? [
     { source: "Amazon UK Your Orders", label: "Get help with an Amazon UK order", hint: "Sign in to the account you used to buy the item. Select the order to track delivery, start an eligible return or get help with a Marketplace purchase." },
     { source: "Amazon UK support options", label: "Find Amazon UK customer service options", hint: "Use Amazon’s help page for account issues or to find the available contact options when order self-service does not resolve the problem." }
   ] : isEnglishSamsungUs ? [
@@ -337,7 +341,9 @@ async function Company({ locale, countryCode, slug }: { locale: Locale; countryC
     const officialSource = company.sourceLinks.find((item) => item.label === source);
     return officialSource ? [{ url: officialSource.url, label, hint }] : [];
   });
-  const quickLinksHeading = isEnglishAmazonUk
+  const quickLinksHeading = isEnglishDhlUs
+    ? { id: "dhl-express-us-contact", title: "How to contact DHL Express in the US" }
+    : isEnglishAmazonUk
     ? { id: "amazon-uk-order-help", title: "How to get help from Amazon UK" }
     : isEnglishSamsungUs
     ? { id: "samsung-us-repair", title: "Samsung US repair requests and status" }
