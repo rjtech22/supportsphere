@@ -202,18 +202,36 @@ export const guides: Guide[] = [
     faqs: [["Should a complaint email be firm or polite?", "Be calm and specific. A firm request can still be professional and evidence-based."], ["Can I copy the complaint email template?", "Yes. Replace every placeholder with accurate details from your own case, remove sections that do not apply and send it only through a verified official company channel."], ["Where should I send a customer service complaint email?", "Use the email address or contact form listed on the company’s official support page. If there is no published complaint email, paste your message into the official form or the support flow for the affected order."], ["What should I avoid attaching?", "Do not send passwords, OTPs, full card numbers or unnecessary identity documents."], ["What should the complaint email subject contain?", "Use the issue and a safe reference, such as Refund pending — order 1234 or Escalation request — case 5678."], ["When should I send a follow-up email?", "Use the response period published by the company or the date promised in the case. Reply in the same thread with the original reference instead of opening duplicate complaints."]]
   },
   {
-    slug: "how-to-request-a-refund", title: "How to Request a Refund", category: "refund", readTime: "6 min", updatedAt: "2026-10-29",
-    description: "Check eligibility, document the transaction and send a clear refund request through the official company channel.",
+    slug: "how-to-request-a-refund", title: "How to Request a Refund", category: "refund", readTime: "6 min", updatedAt: "2026-12-14",
+    description: "Learn how to request a refund, what evidence to keep, and how to ask the seller to review a rejected return.",
     keywords: ["how to request a refund", "refund complaint", "return request rejected"],
     sections: [
       { heading: "Check the applicable refund policy", body: "Review the policy for the product, service, fare or subscription and note any deadline, return requirement or fee." },
       { heading: "Use the original order or account", body: "Start the request from the signed-in purchase record where possible so the company can verify the transaction." },
       { heading: "State the reason and requested amount", body: "Include the order reference, date, amount, reason and preferred remedy supported by the policy." },
-      { heading: "Respond to a rejected return request", body: "Ask for the exact policy reason and the evidence used to reject the request. Compare it with the policy that applied on the purchase date, provide missing proof, and use the company’s official appeal or complaint route if the decision appears inconsistent." },
+      { heading: "What to do if your return request is rejected", body: "Open the affected item and save the rejection message, return reference and date you first requested the return. Ask which policy term applies if the reason is unclear. Use the same order or case to request a review and attach the evidence that addresses the reason.", bullets: [
+        "Return window or eligibility: Include the delivery date, original request date and any return terms shown for that item at purchase.",
+        "Condition or missing parts: Include relevant photos of the item, accessories and packaging. For a damaged or incorrect item, include evidence of its condition when it arrived, if available.",
+        "Pickup already completed: Include the pickup confirmation, drop-off receipt or tracking number. Ask the seller to check the return record against that proof."
+      ] },
       { heading: "Track the refund", body: "Save the confirmation and expected timeline. If marked processed, request the refund reference and check the original payment method without sharing full banking details." }
     ],
     example: "Example: Please refund the eligible amount for order 1234 to the original payment method. The return was accepted on 14 October under return reference R-55.",
-    faqs: [["Where should a refund normally be sent?", "It commonly returns to the original payment method, but the official policy and payment arrangement control the process."], ["What if a processed refund is missing?", "Ask the merchant for the refund reference, then contact the payment provider through its verified official channel."]]
+    templates: [{
+      heading: "Message template for a rejected return",
+      body: "Subject: Request to review rejected return — order [order number]\n\nI requested a return for [item] on [date]. The order page shows [rejection reason or status] under return reference [reference]. I have attached [one or two pieces of evidence]. Please review the decision, confirm which policy term applies and tell me the next step for [refund or other requested resolution].\n\nThank you,\n[Name]"
+    }],
+    officialSources: [{
+      label: "US FTC: returns, refunds and other resolutions",
+      url: "https://consumer.ftc.gov/articles/solving-problems-business-returns-refunds-and-other-resolutions",
+      note: "US consumer guidance on checking return terms, keeping purchase records and contacting the seller."
+    }],
+    faqs: [
+      ["Where should a refund normally be sent?", "Check the refund destination on the order. It often goes back to the original payment method, but refunds and store credits can be handled differently."],
+      ["Can I ask for a review if my return request was rejected?", "Check for an official review or complaint option on the affected order. If there is no review button, contact the seller through the existing case and ask for the reason in writing. A review does not guarantee a refund."],
+      ["What if the seller rejected my return after pickup?", "Send the pickup receipt or return tracking through the original support case. Ask whether the seller received and matched the parcel to your return reference."],
+      ["What if a processed refund is missing?", "Ask the merchant for the refund reference, then use the original payment provider’s official support channel to help trace it."]
+    ]
   },
   {
     slug: "how-to-cancel-an-online-order", title: "How to Cancel an Online Order", category: "cancellation", readTime: "5 min", updatedAt: "2026-10-29",

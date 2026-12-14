@@ -449,6 +449,7 @@ async function Company({ locale, countryCode, slug }: { locale: Locale; countryC
     ? { id: "irctc-quick-support", title: "Submit a ticket query or check IRCTC eQuery status" }
     : { id: "lg-quick-support", title: "Official LG India warranty and repair links" });
   const relatedGuideSlugs = [
+    ...(locale === "en" && countryCode === "in" && company.category === "e-commerce" && ["amazon", "flipkart", "meesho"].includes(slug) ? ["how-to-request-a-refund"] : []),
     ...(company.refundCancellation ? ["refund-not-received"] : []),
     ...(company.deliveryTracking ? ["package-delivered-not-received", "tracking-number-not-working"] : []),
     ...(company.billingPayment ? ["payment-failed-money-deducted"] : []),
@@ -609,6 +610,12 @@ function Guide({ locale, slug }: { locale: Locale; slug: string }) {
     { label: "Write a professional complaint email", href: "/guides/how-to-write-professional-complaint-email" },
     { label: "Amazon US refund and order support", href: "/us/companies/amazon" },
     { label: "India banking complaint help", href: "/in/categories/banking" }
+  ] : slug === "how-to-request-a-refund" ? [
+    { label: "Already approved or issued? Trace a missing refund", href: "/guides/refund-not-received" },
+    { label: "Escalate an unresolved refund or return complaint", href: "/guides/how-to-escalate-customer-complaint" },
+    { label: "Amazon India return and refund help", href: "/in/companies/amazon" },
+    { label: "Flipkart refund and return help", href: "/in/companies/flipkart" },
+    { label: "Meesho rejected return help", href: "/in/companies/meesho" }
   ] : slug === "how-to-write-professional-complaint-email" ? [
     { label: "Find the verified company support page", href: "/search" },
     { label: "How to escalate a customer complaint", href: "/guides/how-to-escalate-customer-complaint" },
